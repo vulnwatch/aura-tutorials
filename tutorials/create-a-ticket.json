@@ -1,0 +1,512 @@
+{
+  "title": "Create a Ticket and choose its title",
+  "subtitle": "A Ticket for an embargoed CVE, and its title and description",
+  "outro": {
+    "title": "One title and one description show",
+    "subtitle": "The Ticket's own, otherwise those of its CVE; Sentinel never changes them by itself."
+  },
+  "user": "asmith",
+  "covers": [
+    "create-tickets-and-refetch",
+    "ticket-text"
+  ],
+  "changesData": true,
+  "vars": {
+    "title": "Fictional remote code execution in fictional-libgrid",
+    "description": "Reported privately by a fictional researcher.",
+    "cve": "CVE-2099-4242",
+    "ticket": "SNTL-31",
+    "ticketcve": "CVE-2099-0027",
+    "owntitle": "Fictional race condition in fictional-sudo",
+    "cvetitle": "Fictional flaw CVE-2099-0027",
+    "cvedescription": "Fictional vulnerability CVE-2099-0027 of the Sentinel example dataset."
+  },
+  "setup": [
+    {
+      "include": "sign-in"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Create a Ticket",
+      "steps": [
+        {
+          "id": "create",
+          "action": "click",
+          "target": [
+            {
+              "role": "main"
+            },
+            {
+              "role": "button",
+              "name": "Create Ticket",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Create Ticket",
+            "exact": true
+          },
+          "zoom": 1.3,
+          "caption": "Select Create Ticket",
+          "narration": "Select Create Ticket, at the end of the heading row, for an issue that Sentinel doesn't know yet, such as a CVE under embargo."
+        },
+        {
+          "id": "assigned",
+          "action": "show",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create Ticket",
+              "exact": true
+            },
+            {
+              "text": "Once created, the Ticket opens, assigned to you, in Analysis.",
+              "exact": true
+            }
+          ],
+          "zoom": 1.8,
+          "caption": "The Ticket will be assigned to you",
+          "narration": "Once created, the Ticket opens assigned to you, in Analysis."
+        },
+        {
+          "id": "title",
+          "action": "fill",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create Ticket",
+              "exact": true
+            },
+            {
+              "role": "textbox",
+              "name": "Title",
+              "exact": true
+            }
+          ],
+          "value": "{title}",
+          "zoom": 1.6,
+          "caption": "Enter a title",
+          "narration": "Enter a title: it names the Ticket in place of the title of its CVE, which has none until the CVE is published."
+        },
+        {
+          "id": "description",
+          "action": "fill",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create Ticket",
+              "exact": true
+            },
+            {
+              "role": "textbox",
+              "name": "Description (optional)",
+              "exact": true
+            }
+          ],
+          "value": "{description}",
+          "zoom": 1.6,
+          "caption": "Enter a description",
+          "narration": "Enter a description: what the issue is, who reported it, and where it is discussed."
+        },
+        {
+          "id": "cve",
+          "action": "fill",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create Ticket",
+              "exact": true
+            },
+            {
+              "role": "textbox",
+              "name": "CVE ID (optional)",
+              "exact": true
+            }
+          ],
+          "value": "{cve}",
+          "zoom": 1.6,
+          "caption": "Enter the reserved CVE ID",
+          "narration": "Enter the CVE ID that was reserved for the issue."
+        },
+        {
+          "id": "severity",
+          "action": "show",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create Ticket",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "From the CVE Severity (optional)",
+              "exact": true
+            }
+          ],
+          "zoom": 1.8,
+          "caption": "The CVE sets the severity",
+          "narration": "With a CVE ID, Severity shows From the CVE: Sentinel derives it from the CVSS assessments of the CVE. Without one, you choose it."
+        },
+        {
+          "id": "confidential",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create Ticket",
+              "exact": true
+            },
+            {
+              "text": "Confidential",
+              "exact": true
+            }
+          ],
+          "zoom": 1.6,
+          "caption": "Select Confidential",
+          "narration": "Select Confidential to keep the Ticket under embargo."
+        },
+        {
+          "id": "who-sees",
+          "action": "show",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create Ticket",
+              "exact": true
+            },
+            {
+              "text": "Only the users who see every Ticket, those you grant access to, and the maintainers of its packages see it. For a vulnerability under embargo.",
+              "exact": true
+            }
+          ],
+          "zoom": 1.6,
+          "caption": "Confidential says who sees the Ticket",
+          "narration": "Only the users who see every Ticket, those you grant access to, and the maintainers of its packages see it."
+        },
+        {
+          "id": "submit",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create Ticket",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Create Ticket",
+              "exact": true
+            }
+          ],
+          "waitForUrl": "^/tickets/SNTL-\\d+$",
+          "waitFor": [
+            {
+              "role": "region",
+              "name": "{title}",
+              "exact": true
+            },
+            {
+              "role": "region",
+              "name": "{cve}",
+              "exact": true
+            },
+            {
+              "role": "region",
+              "name": "Details",
+              "exact": true
+            },
+            {
+              "role": "region",
+              "name": "Participants",
+              "exact": true,
+              "child": {
+                "role": "toolbar",
+                "name": "Participants"
+              }
+            }
+          ],
+          "caption": "Select Create Ticket in the dialog",
+          "narration": "Select Create Ticket: the new Ticket opens, confidential, assigned to you, in Analysis."
+        },
+        {
+          "id": "created",
+          "action": "show",
+          "target": {
+            "role": "region",
+            "name": "{title}",
+            "exact": true
+          },
+          "zoom": 1.6,
+          "caption": "Its title and description come first",
+          "narration": "Its title and its description come first in the Overview, above the CVE."
+        },
+        {
+          "id": "cve-text",
+          "action": "show",
+          "target": {
+            "role": "region",
+            "name": "{cve}",
+            "exact": true
+          },
+          "zoom": 1.6,
+          "caption": "The Ticket keeps its own text",
+          "narration": "Once the CVE is published with a title and a description, the Ticket keeps yours: Sentinel never changes them by itself."
+        }
+      ]
+    },
+    {
+      "title": "Use the CVE's title",
+      "steps": [
+        {
+          "id": "open",
+          "action": "goto",
+          "path": "/tickets/{ticket}",
+          "waitFor": [
+            {
+              "role": "region",
+              "name": "{owntitle}",
+              "exact": true
+            },
+            {
+              "role": "region",
+              "name": "CVSS assessments",
+              "exact": true,
+              "child": {
+                "text": "No CVSS assessments.",
+                "exact": true
+              }
+            },
+            {
+              "role": "region",
+              "name": "Sources of the CVE",
+              "exact": true,
+              "child": {
+                "role": "listitem"
+              }
+            },
+            {
+              "role": "region",
+              "name": "Details",
+              "exact": true
+            },
+            {
+              "role": "region",
+              "name": "Participants",
+              "exact": true,
+              "child": {
+                "role": "toolbar",
+                "name": "Participants"
+              }
+            }
+          ],
+          "caption": "This Ticket has a title of its own",
+          "narration": "This Ticket has a title of its own, beside the title and the description that Sentinel fetches for its CVE."
+        },
+        {
+          "id": "one-title",
+          "action": "show",
+          "target": [
+            {
+              "role": "region",
+              "name": "{owntitle}",
+              "exact": true
+            },
+            {
+              "role": "heading",
+              "name": "{owntitle}",
+              "exact": true
+            }
+          ],
+          "zoom": 1.8,
+          "caption": "Only one title shows",
+          "narration": "Only one title shows: the Ticket's own when it has one, otherwise that of its CVE. Here, an analyst wrote one."
+        },
+        {
+          "id": "one-description",
+          "action": "show",
+          "target": [
+            {
+              "role": "region",
+              "name": "{owntitle}",
+              "exact": true
+            },
+            {
+              "text": "{cvedescription}",
+              "exact": true
+            }
+          ],
+          "zoom": 1.8,
+          "caption": "The description is the CVE's",
+          "narration": "The same holds for the description: this Ticket has none of its own, so that of its CVE shows."
+        },
+        {
+          "id": "edit",
+          "action": "click",
+          "target": [
+            {
+              "role": "region",
+              "name": "{owntitle}",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Edit title and description",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Edit the title and the description of {ticket}",
+            "exact": true
+          },
+          "zoom": 1.6,
+          "caption": "Select Edit title and description",
+          "narration": "Select Edit title and description, the pencil at the end of the title."
+        },
+        {
+          "id": "takes-the-place",
+          "action": "show",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Edit the title and the description of {ticket}",
+              "exact": true
+            },
+            {
+              "text": "A title or a description written here takes the place of that of {ticketcve} for every user. {ticketcve} keeps its own.",
+              "exact": true
+            }
+          ],
+          "zoom": 1.6,
+          "caption": "Your text takes the place of the CVE's",
+          "narration": "What you write here takes the place of the text of the CVE for every user. The CVE keeps its own."
+        },
+        {
+          "id": "cve-title",
+          "action": "show",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Edit the title and the description of {ticket}",
+              "exact": true
+            },
+            {
+              "text": "{cvetitle}",
+              "exact": true
+            }
+          ],
+          "zoom": 1.6,
+          "caption": "The CVE's title is below the field",
+          "narration": "Title holds the Ticket's own title. Below it, Use the title of the CVE shows the title that the CVE has."
+        },
+        {
+          "id": "cve-description",
+          "action": "show",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Edit the title and the description of {ticket}",
+              "exact": true
+            },
+            {
+              "text": "{cvedescription}",
+              "exact": true
+            }
+          ],
+          "zoom": 1.6,
+          "caption": "Use the description of the CVE is checked",
+          "narration": "Use the description of the CVE is checked, since the Ticket has no description of its own: the text of the CVE shows."
+        },
+        {
+          "id": "use-cve-title",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Edit the title and the description of {ticket}",
+              "exact": true
+            },
+            {
+              "text": "Use the title of {ticketcve}",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Edit the title and the description of {ticket}",
+            "exact": true,
+            "child": {
+              "text": "Save removes {ticket}'s own title.",
+              "exact": true
+            }
+          },
+          "zoom": 1.6,
+          "caption": "Select Use the title of the CVE",
+          "narration": "Select Use the title of the CVE to show it in place of the Ticket's own."
+        },
+        {
+          "id": "removes",
+          "action": "show",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Edit the title and the description of {ticket}",
+              "exact": true
+            },
+            {
+              "text": "Save removes {ticket}'s own title.",
+              "exact": true
+            }
+          ],
+          "zoom": 1.6,
+          "caption": "Save removes the Ticket's own title",
+          "narration": "Aura says that Save removes the Ticket's own title. The audit log keeps it."
+        },
+        {
+          "id": "save",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Edit the title and the description of {ticket}",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Save",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "region",
+            "name": "{cvetitle}",
+            "exact": true
+          },
+          "caption": "Select Save",
+          "narration": "Select Save."
+        },
+        {
+          "id": "cve-title-shown",
+          "action": "show",
+          "target": [
+            {
+              "role": "region",
+              "name": "{cvetitle}",
+              "exact": true
+            },
+            {
+              "role": "heading",
+              "name": "{cvetitle}",
+              "exact": true
+            }
+          ],
+          "zoom": 1.8,
+          "caption": "The Ticket shows the title of its CVE",
+          "narration": "The Ticket now shows the title of its CVE. To give it a title of its own again, select Edit title and description, select Use the title of the CVE again, and enter a title."
+        }
+      ]
+    }
+  ]
+}
