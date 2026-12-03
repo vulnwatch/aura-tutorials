@@ -99,6 +99,13 @@
       "notes": "Create Ticket is on the Ticket list. Refetch is on the Ticket, but the example dataset disables every fetcher, so it never shows."
     },
     {
+      "id": "ticket-text",
+      "profile": "analysts",
+      "task": "Give a Ticket its own title and description, or return it to those of its CVE",
+      "source": "aura/docs/screens/ticket.md#purpose",
+      "status": "available"
+    },
+    {
       "id": "answer-bugzilla-needinfo",
       "profile": "analysts",
       "task": "Answer the requests for information that SUSE Bugzilla bugs address to the security team",
