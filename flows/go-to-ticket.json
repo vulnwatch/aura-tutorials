@@ -12,7 +12,7 @@
         { "role": "region", "name": "Participants", "exact": true, "child": { "role": "toolbar", "name": "Participants" } }
       ],
       "caption": "The Ticket opens on its Overview",
-      "narration": "The Ticket opens on its Overview, below its status and priority: its CVE, its packages, and its details."
+      "narration": "The Ticket opens on its Overview, below its status and priority: its title and description, its CVE, its packages, and its details."
     }
   ]
 }

@@ -518,7 +518,7 @@
             }
           ],
           "caption": "Press the Down arrow to move the day",
-          "narration": "Press the Down arrow to move the day earlier, or type the date and time agreed."
+          "narration": "Press the Down arrow to move the day earlier, or enter the date and time agreed."
         },
         {
           "id": "time-zone",

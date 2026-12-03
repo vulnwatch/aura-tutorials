@@ -126,7 +126,7 @@
         {
           "id": "delivery",
           "action": "goto",
-          "path": "/tickets/{delivery}",
+          "path": "/tickets/{delivery}#packages",
           "waitFor": [
             {
               "role": "region",

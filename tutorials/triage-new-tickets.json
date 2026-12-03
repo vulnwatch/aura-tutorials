@@ -584,7 +584,7 @@
           },
           "zoom": 1.6,
           "caption": "The field suggests the Tickets that match",
-          "narration": "The field suggests the Tickets that match by identifier, by CVE, or by package."
+          "narration": "The field suggests the Tickets that match by identifier, by CVE, by title, or by package."
         },
         {
           "id": "choose-original",
