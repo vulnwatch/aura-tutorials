@@ -309,6 +309,68 @@
           "narration": "Select Analyzed too, to keep the Tickets that have either status."
         },
         {
+          "id": "assignee",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Filters"
+            },
+            {
+              "role": "button",
+              "name": "Any assignee Assignee",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "listbox",
+            "name": "Users Assignee",
+            "child": {
+              "role": "option",
+              "name": "Alice Smith @asmith"
+            }
+          },
+          "caption": "Select Assignee",
+          "narration": "Select Assignee, at the top of the filters, to keep the Tickets of one user."
+        },
+        {
+          "id": "assignees",
+          "action": "show",
+          "target": {
+            "role": "listbox",
+            "name": "Users Assignee"
+          },
+          "zoom": 1.6,
+          "caption": "The field lists the assignees",
+          "narration": "The field lists Any assignee and Unassigned, then the users who are the assignee of a Ticket; enter part of a name to find one."
+        },
+        {
+          "id": "assignee-user",
+          "action": "click",
+          "target": [
+            {
+              "role": "listbox",
+              "name": "Users Assignee"
+            },
+            {
+              "role": "option",
+              "name": "Alice Smith @asmith"
+            }
+          ],
+          "waitFor": [
+            {
+              "role": "dialog",
+              "name": "Filters",
+              "child": {
+                "role": "button",
+                "name": "Alice Smith @asmith Assignee"
+              }
+            }
+          ],
+          "caption": "Select a user, such as Alice Smith",
+          "narration": "Select Alice Smith to keep the Tickets assigned to that analyst."
+        },
+        {
           "id": "filters-close",
           "action": "press",
           "key": "Escape",
