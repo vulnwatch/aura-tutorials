@@ -19,8 +19,9 @@
       "addLabels": ["aura"]
     },
     {
-      "description": "A version of a package, an image, or an action is proposed once it is seven days old, as in Aura, so that a release that its registry withdraws or that turns out compromised in its first days never reaches the tooling; the submodule follows Aura's release tags at once, whose Git tags carry no release time",
+      "description": "A version of a package, an image, or an action is proposed once it is seven days old, as in Aura, so that a release that its registry withdraws or that turns out compromised in its first days never reaches the tooling; the submodule follows Aura's release tags at once, whose Git tags carry no release time. Digest updates are not held, as in Aura: Docker Hub dates a digest by the last push of its tag, and the new digest of an image is how a fix of its packages arrives",
       "matchDatasources": ["npm", "docker", "github-tags"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
       "minimumReleaseAge": "7 days"
     },
     {
@@ -30,11 +31,19 @@
       "groupSingleUpdates": true
     },
     {
-      "description": "Every other dependency of the tooling, weekly, in one pull request; an update that leaves the screens unchanged needs no new video (docs/authoring.md, Update the Tools)",
+      "description": "Every other dependency of the tooling, weekly, in one pull request, and each major update in a pull request of its own, as config:recommended separates them; an update that leaves the screens unchanged needs no new video (docs/authoring.md, Update the Tools)",
       "matchManagers": ["npm", "dockerfile", "github-actions", "custom.regex"],
       "matchPackageNames": ["!playwright", "!mcr.microsoft.com/playwright"],
       "groupName": "tooling",
       "schedule": ["* 0-5 * * 1"]
+    },
+    {
+      "description": "nginx, the base image of the website's image (site/Containerfile), weekly, in a pull request of its own, titled by its group, so that a fix of the image never waits for the rest of the tooling, whose pull request renders every tutorial; without the minimum release age, as in Aura: upstream rebuilds every current tag each week, and Docker Hub dates a version by the last push of its tag, so the newest version would never reach the age, and a security release of nginx or of its Alpine packages would wait for a later one",
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["/(^|/)nginx/nginx-unprivileged$/"],
+      "groupName": "nginx",
+      "groupSingleUpdates": true,
+      "minimumReleaseAge": null
     },
     {
       "description": "The Renovate image of the validation workflow",

@@ -241,9 +241,11 @@ and CRITICAL vulnerabilities to the job that keeps the tracking issue,
 when the scan finds such vulnerabilities, and closes it when it finds none.
 The run keeps the complete report as an artifact.
 
-A fix usually arrives as the pull request of Renovate that updates the base
-image; its merge makes a release, whose image has the new base
-(`docs/authoring.md`, Update the Tools).
+A fix usually arrives as the pull request `nginx` of Renovate, which
+updates the base image, every Monday, by a new version or by a new digest of
+the same one, without the minimum release age of the other tooling; its
+merge makes a release, whose image has the new base (`docs/authoring.md`,
+Update the Tools).
 
 ## Build and Check the Image
 
