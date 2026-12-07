@@ -9,6 +9,9 @@
     "enabled": true,
     "schedule": ["* 0-5 * * 1"]
   },
+  "constraints": {
+    "npm": "11.x"
+  },
   "packageRules": [
     {
       "description": "Sentinel Aura: the submodule follows the release tags of Aura, which .gitmodules names as its branch, one pull request for each release; the aura-bump skill completes it with the tutorials that the release changes (docs/authoring.md, Move to a New Version of Aura)",
@@ -19,7 +22,7 @@
       "addLabels": ["aura"]
     },
     {
-      "description": "A version of a package, an image, or an action is proposed once it is seven days old, as in Aura, so that a release that its registry withdraws or that turns out compromised in its first days never reaches the tooling; the submodule follows Aura's release tags at once, whose Git tags carry no release time. Digest updates are not held, as in Aura: Docker Hub dates a digest by the last push of its tag, and the new digest of an image is how a fix of its packages arrives",
+      "description": "A version of a package, an image, or an action is proposed once it is seven days old, as in Aura, so that a release that its registry withdraws or that turns out compromised in its first days never reaches the tooling; the submodule follows Aura's release tags at once, whose Git tags carry no release time. The lock file maintenance is not held here: npm applies the same age to every package that it resolves, with min-release-age=7 of .npmrc, as Aura does. Digest updates are not held, as in Aura: Docker Hub dates a digest by the last push of its tag, and the new digest of an image is how a fix of its packages arrives",
       "matchDatasources": ["npm", "docker", "github-tags"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "minimumReleaseAge": "7 days"
@@ -44,6 +47,12 @@
       "groupName": "nginx",
       "groupSingleUpdates": true,
       "minimumReleaseAge": null
+    },
+    {
+      "description": "The npm line of constraints.npm above, on which Renovate writes the lockfile, is that of the tooling image, which supports min-release-age of .npmrc (npm 11.10 or later); it changes by hand with the image, as in Aura",
+      "matchManagers": ["renovate-config"],
+      "matchDepNames": ["npm"],
+      "enabled": false
     },
     {
       "description": "The Renovate image of the validation workflow",
