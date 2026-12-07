@@ -31,7 +31,7 @@
       "groupSingleUpdates": true
     },
     {
-      "description": "Every other dependency of the tooling, weekly, in one pull request, and each major update in a pull request of its own, as config:recommended separates them; an update that leaves the screens unchanged needs no new video (docs/authoring.md, Update the Tools)",
+      "description": "Every other dependency of the tooling, weekly, in one pull request, and the major updates in a pull request of their own, as Renovate separates them by default; an update that leaves the screens unchanged needs no new video (docs/authoring.md, Update the Tools)",
       "matchManagers": ["npm", "dockerfile", "github-actions", "custom.regex"],
       "matchPackageNames": ["!playwright", "!mcr.microsoft.com/playwright"],
       "groupName": "tooling",

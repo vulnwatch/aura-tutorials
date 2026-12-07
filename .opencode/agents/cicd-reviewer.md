@@ -251,7 +251,7 @@ scope, and report what it finds.
   digest; Playwright's package and image together; the nginx image of
   `site/Containerfile` weekly, in a pull request of its own, without the
   minimum release age; the other tooling weekly, in one pull request, and
-  each major update in one of its own?
+  its major updates in one of their own?
 
 ## Output
 
