@@ -324,7 +324,8 @@ all, and the frames of every video are reviewed again (Review).
 ### Update the Tools
 
 Renovate proposes the updates of the tooling, each version once it is seven
-days old: Playwright, whose npm package and image move in one pull request;
+days old: Playwright, whose npm package and image move in one pull request,
+the image at once;
 weekly, HyperFrames, the other packages, and the actions, with their major
 updates in a pull request of their own; and weekly too the lockfile, whose
 maintenance refreshes the indirect dependencies without that age. nginx has
