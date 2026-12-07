@@ -121,9 +121,10 @@ composition in HyperFrames Studio on `http://localhost:3002`.
 
 Node.js commands run in containers, never on the host, as in Aura. The
 container image (`Containerfile`) is the Playwright image that Aura's tooling
-uses, pinned by version and digest, with FFmpeg: it provides Node.js 22 or
-later, Playwright's Chromium, whose headless shell HyperFrames also renders
-with, and FFmpeg. `scripts/tooling.sh` builds it and runs every command in it;
+uses, pinned by version and digest, with FFmpeg: it provides Node.js 22.19
+or later, which HyperFrames requires, Playwright's Chromium, whose headless
+shell HyperFrames also renders with, and FFmpeg. `scripts/tooling.sh` builds
+it and runs every command in it;
 its header lists the commands, and `scripts/tooling.sh versions` prints the
 versions of the tools. The dependencies of `package.json` live outside the
 repository, in the user's cache directory. HyperFrames runs without

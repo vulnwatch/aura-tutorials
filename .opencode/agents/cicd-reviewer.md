@@ -247,8 +247,11 @@ scope, and report what it finds.
 
 - Does `renovate.json` still do what `docs/authoring.md` (Update the Tools;
   Move to a New Version of Aura) says: a release of Aura at once, in a pull
-  request of its own; each other version once seven days old; Playwright's
-  package and image together; the other tooling weekly, in one pull request?
+  request of its own; each other version once seven days old, but not a new
+  digest; Playwright's package and image together; the nginx image of
+  `site/Containerfile` weekly, in a pull request of its own, without the
+  minimum release age; the other tooling weekly, in one pull request, and
+  its major updates in one of their own?
 
 ## Output
 

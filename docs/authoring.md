@@ -323,9 +323,14 @@ all, and the frames of every video are reviewed again (Review).
 
 ### Update the Tools
 
-Renovate proposes the updates of the tooling: Playwright, whose npm package
-and image move in one pull request, HyperFrames and the other packages, the
-actions, and the lockfile, weekly, each version once it is seven days old.
+Renovate proposes the updates of the tooling, each version once it is seven
+days old: Playwright, whose npm package and image move in one pull request,
+the image at once;
+weekly, HyperFrames, the other packages, and the actions, with their major
+updates in a pull request of their own; and weekly too the lockfile, whose
+maintenance refreshes the indirect dependencies without that age. nginx has
+a pull request of its own, without the age (below). A new digest of an image
+is not held, since it is how a fix of the image's packages arrives.
 An update of the tooling needs no new video while the screens stay the same:
 its pull request passes once `check` finds every fingerprint unchanged, and
 CI renders every tutorial with the new tooling as an artifact, to see that
@@ -337,10 +342,15 @@ screens, such as the rendering of Chromium, `check` reports them changed:
 render them again (`scripts/tutorials.sh render --strict --stale` after
 `check`) and commit the lock in the pull request.
 The base image of the image of the website (`site/Containerfile`), nginx,
-and the image of Trivy, which inventories and scans it (`scripts/image.sh`),
-are among the other tooling. Their pull request builds the image and checks
-that it still serves the site and still has its SBOM; the merge of a new
-base image makes a release, whose image has the new base (Publication).
+comes weekly in a pull request of its own, `nginx`, without the minimum
+release age, as in Aura: upstream rebuilds every current tag each week, and
+Docker Hub dates a version by the last push of its tag, so the newest
+version would never be seven days old, and a fix of nginx or of its Alpine
+packages would wait for a later one. The image of Trivy, which inventories
+and scans it (`scripts/image.sh`), is among the other tooling. Their pull
+requests build the image and check that it still serves the site and still
+has its SBOM; the merge of a new base image makes a release, whose image has
+the new base (Publication).
 
 ### Move to a New Version of Aura
 
