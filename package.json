@@ -5,12 +5,12 @@
   "description": "Video tutorials of Sentinel Aura",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.19.0"
   },
   "devDependencies": {
     "@fontsource-variable/inter": "5.3.0",
-    "gsap": "3.15.0",
-    "hyperframes": "0.9.61",
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.1",
     "playwright": "1.65.1"
   }
 }

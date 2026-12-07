@@ -21,7 +21,8 @@
 #                                            package.json and package-lock.json
 #   scripts/tooling.sh versions              Print the versions of Node.js,
 #                                            FFmpeg, Chromium, and HyperFrames;
-#                                            fails below Node.js 22
+#                                            fails below Node.js 22.19,
+#                                            which HyperFrames requires
 #   scripts/tooling.sh tutorials <args>      Run src/tutorials.mjs, offline,
 #                                            with write access to
 #                                            tutorials.lock.json
@@ -242,8 +243,9 @@ cmd_versions() {
         echo "Chromium (HyperFrames): $("${HYPERFRAMES_BROWSER_PATH}" --version)"
         echo "Playwright $(node -p "require(\"playwright/package.json\").version")"
         echo "HyperFrames $(npx --no-install hyperframes --version)"
-        major="$(node -p "process.versions.node.split(\".\")[0]")"
-        ((major >= 22)) || { echo "Node.js 22 or later is required" >&2; exit 1; }'
+        IFS=. read -r major minor _ <<<"$(node -p "process.versions.node")"
+        ((major > 22 || (major == 22 && minor >= 19))) ||
+            { echo "Node.js 22.19 or later is required" >&2; exit 1; }'
 }
 
 cmd_tutorials() {
