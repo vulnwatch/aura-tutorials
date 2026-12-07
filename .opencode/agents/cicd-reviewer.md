@@ -126,7 +126,8 @@ Artifacts in scope:
 - `scripts/**`: every script, which a workflow runs or a contributor runs to
   make the videos;
 - `renovate.json` and `.gitmodules`, which Renovate reads;
-- the tooling: `Containerfile`, `package.json`, and `package-lock.json`;
+- the tooling: `Containerfile`, `package.json`, `package-lock.json`, and
+  `.npmrc`;
 - the image of the website: `site/` and its contract, `docs/deployment.md`;
 - the documentation of a command that the change adds, removes, or alters:
   the header of its script, and the places that name the command.
@@ -248,10 +249,12 @@ scope, and report what it finds.
 - Does `renovate.json` still do what `docs/authoring.md` (Update the Tools;
   Move to a New Version of Aura) says: a release of Aura at once, in a pull
   request of its own; each other version once seven days old, but not a new
-  digest; Playwright's package and image together; the nginx image of
-  `site/Containerfile` weekly, in a pull request of its own, without the
-  minimum release age; the other tooling weekly, in one pull request, and
-  its major updates in one of their own?
+  digest; the indirect dependencies of the lock file maintenance seven days
+  old too, through `min-release-age` of `.npmrc` and the npm line of
+  `constraints.npm`; Playwright's package and image together; the nginx
+  image of `site/Containerfile` weekly, in a pull request of its own,
+  without the minimum release age; the other tooling weekly, in one pull
+  request, and its major updates in one of their own?
 
 ## Output
 
