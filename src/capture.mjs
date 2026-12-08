@@ -4,7 +4,7 @@
 // acts on, in CSS pixels of the window. It records no video. Each screenshot
 // also has a fingerprint: the hash of a screenshot whose dates, generated
 // avatars, and API keys are masked, which change with each load of the
-// example dataset or each run, so
+// example dataset or each run, and the Sentinel mark of the sidebar, so
 // that two captures of the same screens have the same fingerprints. Writes
 // <out>/capture/*.png and <out>/capture/capture.json.
 //
@@ -44,6 +44,10 @@ const QUIET = 500;
 // the API keys and their prefixes, which Sentinel generates at random and
 // which Aura shows in a code element alone, in monospace.
 const AVATARS = 'svg[viewBox="0 0 6 6"]';
+// The Sentinel mark of the sidebar, beside the product name, which never
+// changes: beneath the overlay of a dialog, Chromium rasterizes it a few
+// levels apart from one capture to the next.
+const SIDEBAR_MARK = 'nav[aria-label="Main"] svg:has(> path[d^="M20 8V4.5"])';
 const DATE_TIMES = "time, code, [role=spinbutton][data-type]:not([data-placeholder])";
 const DATE_TIMES_STYLE = `
   time { display: inline-block; width: 7em; white-space: nowrap; color: transparent; }
@@ -225,7 +229,7 @@ async function fingerprint(page) {
       scale: "css",
       caret: "hide",
       animations: "disabled",
-      mask: [page.locator(AVATARS), page.locator(DATE_TIMES)],
+      mask: [page.locator(AVATARS), page.locator(DATE_TIMES), page.locator(SIDEBAR_MARK)],
       maskColor: "#FF00FF",
     });
     return sha256(image);
