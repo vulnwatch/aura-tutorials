@@ -5,16 +5,16 @@
     "title": "Your page is your account",
     "subtitle": "The address /users/me leads every user to their own page."
   },
-  "user": "asmith",
+  "user": "bwilson",
   "covers": [
     "own-account"
   ],
   "changesData": true,
   "vars": {
-    "name": "Alice Smith",
-    "email": "alice.smith@example.com",
-    "term": "fictional-zlib",
-    "event": "Set fictional-zlib · fles-16.0 from Analysis to Affected",
+    "name": "Bob Wilson",
+    "email": "bob.wilson@example.com",
+    "term": "fictional-glibc",
+    "event": "Added or completed the package fictional-glibc",
     "key": "triage-script"
   },
   "setup": [

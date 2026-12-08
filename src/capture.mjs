@@ -47,6 +47,7 @@ const AVATARS = 'svg[viewBox="0 0 6 6"]';
 const DATE_TIMES = "time, code, [role=spinbutton][data-type]:not([data-placeholder])";
 const DATE_TIMES_STYLE = `
   time { display: inline-block; width: 7em; white-space: nowrap; color: transparent; }
+  code { color: transparent; }
   time[datetime*="T"] { width: 10em; }
   time:not([datetime*="-"]) { width: 3.5em; }
   :is(h2, h3) > time:not([datetime*="T"]) { width: 13em; }
@@ -207,9 +208,11 @@ async function inViewport(locator) {
 }
 
 // The fingerprint of the window as it shows: the hash of a screenshot at one
-// pixel per CSS pixel with the dates and the avatars masked. The style of the
-// dates comes from a stylesheet of the CSS object model, which Aura's Content
-// Security Policy allows, and goes before the next action.
+// pixel per CSS pixel with the dates, the API keys, and the avatars masked,
+// their texts transparent, so that no glyph, such as a descender, shows
+// beyond the box of its mask. The style comes from a stylesheet of the CSS
+// object model, which Aura's Content Security Policy allows, and goes before
+// the next action.
 async function fingerprint(page) {
   const sheet = await page.evaluateHandle((style) => {
     const added = new CSSStyleSheet();
