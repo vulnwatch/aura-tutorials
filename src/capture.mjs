@@ -4,7 +4,7 @@
 // acts on, in CSS pixels of the window. It records no video. Each screenshot
 // also has a fingerprint: the hash of a screenshot whose dates, generated
 // avatars, and API keys are masked, which change with each load of the
-// example dataset or each run, and the Sentinel mark of the sidebar, so
+// example dataset or each run, and the page behind a modal dialog, so
 // that two captures of the same screens have the same fingerprints. Writes
 // <out>/capture/*.png and <out>/capture/capture.json.
 //
@@ -42,12 +42,13 @@ const QUIET = 500;
 // them does not depend on the date of the load, the day of a group of a
 // timeline, which its heading names with the day of the week, included; and
 // the API keys and their prefixes, which Sentinel generates at random and
-// which Aura shows in a code element alone, in monospace.
+// which Aura shows in a code element alone, in monospace. The overlay of a
+// modal dialog, which Aura's tests leave translucent, is opaque here, a rule
+// of this repository to keep when syncing: beneath its translucent color,
+// Chromium blends the edges of the page a few levels apart from one capture
+// to the next on a busy machine, while the page behind a dialog shows in the
+// steps before it opens.
 const AVATARS = 'svg[viewBox="0 0 6 6"]';
-// The Sentinel mark of the sidebar, beside the product name, which never
-// changes: beneath the overlay of a dialog, Chromium rasterizes it a few
-// levels apart from one capture to the next.
-const SIDEBAR_MARK = 'nav[aria-label="Main"] svg:has(> path[d^="M20 8V4.5"])';
 const DATE_TIMES = "time, code, [role=spinbutton][data-type]:not([data-placeholder])";
 const DATE_TIMES_STYLE = `
   time { display: inline-block; width: 7em; white-space: nowrap; color: transparent; }
@@ -55,6 +56,7 @@ const DATE_TIMES_STYLE = `
   time[datetime*="T"] { width: 10em; }
   time:not([datetime*="-"]) { width: 3.5em; }
   :is(h2, h3) > time:not([datetime*="T"]) { width: 13em; }
+  .bg-overlay { background: #FF00FF; }
 `;
 
 const [id, outDir] = process.argv.slice(2);
@@ -214,7 +216,7 @@ async function inViewport(locator) {
 // The fingerprint of the window as it shows: the hash of a screenshot at one
 // pixel per CSS pixel with the dates, the API keys, and the avatars masked,
 // their texts transparent, so that no glyph, such as a descender, shows
-// beyond the box of its mask. The style comes from a stylesheet of the CSS
+// beyond the box of its mask, and the overlay of a modal dialog opaque. The style comes from a stylesheet of the CSS
 // object model, which Aura's Content Security Policy allows, and goes before
 // the next action.
 async function fingerprint(page) {
@@ -229,7 +231,7 @@ async function fingerprint(page) {
       scale: "css",
       caret: "hide",
       animations: "disabled",
-      mask: [page.locator(AVATARS), page.locator(DATE_TIMES), page.locator(SIDEBAR_MARK)],
+      mask: [page.locator(AVATARS), page.locator(DATE_TIMES)],
       maskColor: "#FF00FF",
     });
     return sha256(image);
