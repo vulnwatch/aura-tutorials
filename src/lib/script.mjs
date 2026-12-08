@@ -15,7 +15,7 @@ export const CATALOG_PATH = "catalog/tasks.json";
 // fictional.
 export const DATASET_PASSWORD = "example-dataset-password";
 
-export const ACTIONS = ["goto", "fill", "click", "press", "show"];
+export const ACTIONS = ["goto", "fill", "click", "hover", "press", "show"];
 
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const VARIABLE = /\{([A-Za-z][\w-]*)\}/g;
@@ -112,7 +112,7 @@ function checkStep(problems, where, step, shown) {
   if (!ID.test(step.id ?? "")) problems.add(where, "id is lowercase words joined by hyphens");
   if (!ACTIONS.includes(step.action)) problems.add(where, `action is one of ${ACTIONS.join(", ")}`);
   if (step.action === "goto" && !isText(step.path)) problems.add(where, "goto needs a path");
-  if (["fill", "click"].includes(step.action) && step.target === undefined) {
+  if (["fill", "click", "hover"].includes(step.action) && step.target === undefined) {
     problems.add(where, `${step.action} needs a target`);
   }
   if (step.action === "fill" && typeof step.value !== "string") problems.add(where, "fill needs a value");
@@ -144,6 +144,11 @@ function checkStep(problems, where, step, shown) {
   // CLICK_AFTER_VOICE_START), so the sentence names the action first.
   if (step.action === "click" && isText(step.narration) && !/^(Select|Open) /.test(step.narration)) {
     problems.add(where, 'the narration of a click starts with its action, "Select" or "Open" (docs/authoring.md, Style)');
+  }
+  // What a hover shows appears once the pointer has rested on its target,
+  // early in the sentence of its step, so the sentence names the action first.
+  if (step.action === "hover" && isText(step.narration) && !/^Point to /.test(step.narration)) {
+    problems.add(where, 'the narration of a hover starts with its action, "Point to" (docs/authoring.md, Style)');
   }
 }
 

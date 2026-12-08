@@ -88,7 +88,7 @@ const CROSSFADE = 0.45;
 const TYPING_TIME = { min: 0.6, max: 1.4, perCharacter: 0.09 };
 // How long each action holds after it ends, unless its step names a hold: the
 // time to see its result.
-const ACTION_HOLD = { goto: 3.0, fill: 1.1, click: 1.0, press: 1.0, show: 2.6 };
+const ACTION_HOLD = { goto: 3.0, fill: 1.1, click: 1.0, hover: 2.6, press: 1.0, show: 2.6 };
 // The voice starts just after the start of its step, and the step ends no
 // sooner than a breath after the sentence.
 const VOICE = { lead: 0.3, tail: 0.45 };
@@ -108,7 +108,11 @@ const CUE_SHORTEST = 24;
 
 // The zoom of the camera towards the target of each action, unless the step
 // names one: 1 shows the whole window.
-const ACTION_ZOOM = { goto: 1, fill: 1.75, click: 1.6, press: 1.5, show: 1.3 };
+const ACTION_ZOOM = { goto: 1, fill: 1.75, click: 1.6, hover: 1.3, press: 1.5, show: 1.3 };
+// A hover shows its result once the pointer has rested on its target this
+// long, as a preview shows after a delay (Aura docs/design-system.md,
+// Representation of a User).
+const HOVER_REST = 0.6;
 
 // A caption, the title of a step, which the website searches and the frames
 // list, has at most about eight words (docs/authoring.md, Style). The video
@@ -710,6 +714,24 @@ function chapterScene(chapterIndex, steps, numbers, withCard) {
         moveCamera(1, null, clickAt + 0.4, 1.1);
         focus = clickAt;
         time = stepEnd(step, stepStart, clickAt + 1.5);
+        break;
+      }
+      case "hover": {
+        // The pointer moves to the ringed target and rests on it, without a
+        // click, and what the hover shows, such as the preview of a user,
+        // appears after a moment while the camera holds; the pointer stays
+        // on the target until the next step moves or hides it.
+        const [before, after] = files;
+        showFrame(before, time);
+        moveCamera(zoom, target, time);
+        movePointer(target, time + 0.2);
+        const arrived = time + 0.2 + POINTER_MOVE + 0.15;
+        const shownAt = arrived + HOVER_REST;
+        ring(step, step.box, time + 0.5, shownAt + 0.3);
+        ringed = true;
+        showFrame(after, shownAt, CROSSFADE);
+        focus = arrived;
+        time = stepEnd(step, stepStart, shownAt + CROSSFADE);
         break;
       }
       case "press": {

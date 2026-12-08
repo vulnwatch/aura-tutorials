@@ -2,8 +2,9 @@
 // screenshots, then, for each step of its chapters, takes high-resolution
 // screenshots of the window and the bounding box of the element that the step
 // acts on, in CSS pixels of the window. It records no video. Each screenshot
-// also has a fingerprint: the hash of a screenshot whose dates and generated
-// avatars are masked, which change with each load of the example dataset, so
+// also has a fingerprint: the hash of a screenshot whose dates, generated
+// avatars, and API keys are masked, which change with each load of the
+// example dataset or each run, so
 // that two captures of the same screens have the same fingerprints. Writes
 // <out>/capture/*.png and <out>/capture/capture.json.
 //
@@ -35,16 +36,20 @@ const TIMEOUT = 20_000;
 const QUIET = 500;
 
 // What the fingerprints mask, as the reference screenshots of Aura's
-// end-to-end tests do (Aura test/e2e/fixtures.ts, avatars, dateTimes, and
-// DATE_TIMES_STYLE; keep in sync): the generated avatars, the dates and
+// end-to-end tests do (Aura test/e2e/fixtures.ts, MASKS_STYLE and
+// DATE_TIMES_STYLE; keep in sync): the generated avatars; the dates and
 // times, whose texts take fixed widths while masked so that the layout around
-// them does not depend on the date of the load.
+// them does not depend on the date of the load, the day of a group of a
+// timeline, which its heading names with the day of the week, included; and
+// the API keys and their prefixes, which Sentinel generates at random and
+// which Aura shows in a code element alone, in monospace.
 const AVATARS = 'svg[viewBox="0 0 6 6"]';
-const DATE_TIMES = "time, [role=spinbutton][data-type]:not([data-placeholder])";
+const DATE_TIMES = "time, code, [role=spinbutton][data-type]:not([data-placeholder])";
 const DATE_TIMES_STYLE = `
   time { display: inline-block; width: 7em; white-space: nowrap; color: transparent; }
   time[datetime*="T"] { width: 10em; }
   time:not([datetime*="-"]) { width: 3.5em; }
+  :is(h2, h3) > time:not([datetime*="T"]) { width: 13em; }
 `;
 
 const [id, outDir] = process.argv.slice(2);
@@ -122,12 +127,14 @@ async function quiet(page) {
 }
 
 // Waits until the page is still: no requests in flight, the fonts loaded,
-// the pointer at rest, and a moment for the last layout.
-async function settle(page) {
+// the pointer at rest, unless `keepPointer`, as after a hover, whose result
+// shows while the pointer stays on its target, and a moment for the last
+// layout.
+async function settle(page, keepPointer = false) {
   await page.waitForLoadState("networkidle");
   await quiet(page);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
-  await page.mouse.move(POINTER_REST.x, POINTER_REST.y);
+  if (!keepPointer) await page.mouse.move(POINTER_REST.x, POINTER_REST.y);
   await page.waitForTimeout(400);
 }
 
@@ -240,7 +247,7 @@ async function shoot(page, step, kind, recording) {
   return { file, kind, path: new URL(page.url()).pathname, fingerprint: await fingerprint(page) };
 }
 
-async function waitForStep(page, step) {
+async function waitForStep(page, step, keepPointer = false) {
   if (step.waitForUrl) {
     const pattern = new RegExp(step.waitForUrl);
     await page.waitForURL((url) => pattern.test(url.pathname), { timeout: TIMEOUT });
@@ -248,7 +255,7 @@ async function waitForStep(page, step) {
   for (const condition of [step.waitFor ?? []].flat()) {
     await waitFor(page, condition);
   }
-  await settle(page);
+  await settle(page, keepPointer);
 }
 
 // Runs a step: with screenshots when `recording`, without during the setup.
@@ -293,6 +300,20 @@ async function runStep(page, step, recording) {
       await record("before");
       await target.click();
       await waitForStep(page, step);
+      await record("after");
+      break;
+    }
+    case "hover": {
+      // The pointer comes from its rest, where the screenshot before leaves
+      // it, so that it enters the target anew, as Aura's end-to-end tests
+      // move it before a hover (Aura test/e2e/ticket.spec.ts, pointerAway),
+      // and stays on the target, which keeps what the hover shows, such as
+      // the preview of a user; the next step that settles moves it away.
+      box = await boxOf(page, target);
+      await page.mouse.move(POINTER_REST.x, POINTER_REST.y);
+      await record("before");
+      await target.hover();
+      await waitForStep(page, step, true);
       await record("after");
       break;
     }
