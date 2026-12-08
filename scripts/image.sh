@@ -65,7 +65,7 @@ readonly FONT_PACKAGE="@fontsource-variable/inter"
 
 # Trivy's official image, which inventories and scans the image, pinned by
 # version and digest and updated by Renovate, as in Aura.
-readonly TRIVY_IMAGE="docker.io/aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb"
+readonly TRIVY_IMAGE="docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36"
 
 readonly VERSION_LABEL="org.opencontainers.image.version"
 readonly DEV_VERSION="dev"
