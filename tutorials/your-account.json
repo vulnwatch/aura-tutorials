@@ -1,0 +1,376 @@
+{
+  "title": "Open your own page",
+  "subtitle": "Your activity, your API keys, and the events of your account",
+  "outro": {
+    "title": "Your page is your account",
+    "subtitle": "The address /users/me leads every user to their own page."
+  },
+  "user": "bwilson",
+  "covers": [
+    "own-account"
+  ],
+  "changesData": true,
+  "vars": {
+    "name": "Bob Wilson",
+    "email": "bob.wilson@example.com",
+    "term": "fictional-glibc",
+    "event": "Added or completed the package fictional-glibc",
+    "key": "triage-script"
+  },
+  "setup": [
+    {
+      "include": "sign-in"
+    },
+    {
+      "id": "setup-menu",
+      "action": "click",
+      "target": [
+        {
+          "role": "navigation",
+          "name": "Main"
+        },
+        {
+          "role": "button",
+          "name": "{name}"
+        }
+      ],
+      "waitFor": {
+        "role": "menu",
+        "name": "{name}",
+        "child": {
+          "role": "menuitem",
+          "name": "API keys",
+          "exact": true
+        }
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Your page",
+      "steps": [
+        {
+          "id": "account",
+          "action": "show",
+          "target": {
+            "role": "menu",
+            "name": "{name}"
+          },
+          "zoom": 1,
+          "caption": "Your name opens the account menu",
+          "narration": "Your name, at the bottom of the sidebar, opens the account menu, which leads to your own page."
+        },
+        {
+          "id": "account-item",
+          "action": "click",
+          "target": [
+            {
+              "role": "menu",
+              "name": "{name}"
+            },
+            {
+              "role": "menuitem",
+              "name": "Account",
+              "exact": true
+            }
+          ],
+          "zoom": 1,
+          "waitForUrl": "^/users/{user}/activity$",
+          "waitFor": {
+            "role": "tabpanel",
+            "name": "Activity",
+            "child": {
+              "role": "heading",
+              "level": 3
+            }
+          },
+          "caption": "Select Account",
+          "narration": "Select Account to open your own page."
+        },
+        {
+          "id": "heading",
+          "action": "show",
+          "target": [
+            {
+              "role": "main"
+            },
+            {
+              "text": "{email}",
+              "exact": true
+            }
+          ],
+          "caption": "Others see your name, email, and roles",
+          "narration": "Your page shows your name, your username, your email, and your roles, as every user sees them."
+        }
+      ]
+    },
+    {
+      "title": "Your activity",
+      "steps": [
+        {
+          "id": "activity",
+          "action": "show",
+          "target": [
+            {
+              "role": "tabpanel",
+              "name": "Activity"
+            },
+            {
+              "role": "heading",
+              "level": 3,
+              "nth": 0
+            }
+          ],
+          "zoom": 1.2,
+          "caption": "Activity lists your actions by day",
+          "narration": "Activity lists your own actions on Tickets, by day and then by Ticket, so that you find what you did, even on a Ticket that you no longer remember."
+        },
+        {
+          "id": "search",
+          "action": "fill",
+          "target": {
+            "role": "searchbox",
+            "name": "Search events"
+          },
+          "value": "{term}",
+          "caption": "Enter a value in the search",
+          "narration": "Enter a value, such as a package, to find the actions that recorded it."
+        },
+        {
+          "id": "submit",
+          "action": "press",
+          "key": "Enter",
+          "target": {
+            "role": "searchbox",
+            "name": "Search events"
+          },
+          "waitFor": {
+            "role": "tabpanel",
+            "name": "Activity",
+            "child": {
+              "text": "{event}"
+            }
+          },
+          "caption": "Press Enter to search",
+          "narration": "Press Enter to keep the actions that match."
+        },
+        {
+          "id": "found",
+          "action": "show",
+          "target": [
+            {
+              "role": "tabpanel",
+              "name": "Activity"
+            },
+            {
+              "text": "{event}"
+            }
+          ],
+          "zoom": 1.6,
+          "caption": "Each action shows under its Ticket",
+          "narration": "Each action shows under its Ticket, whose identifier leads to it."
+        }
+      ]
+    },
+    {
+      "title": "Your API keys",
+      "steps": [
+        {
+          "id": "api-keys",
+          "action": "click",
+          "target": [
+            {
+              "role": "tablist",
+              "name": "User"
+            },
+            {
+              "role": "tab",
+              "name": "API keys"
+            }
+          ],
+          "waitForUrl": "^/users/{user}/api-keys$",
+          "waitFor": {
+            "role": "tabpanel",
+            "name": "API keys",
+            "child": {
+              "text": "No API keys.",
+              "exact": true
+            }
+          },
+          "caption": "Open the tab API keys",
+          "narration": "Open the tab API keys, for the keys with which your scripts use Sentinel's API."
+        },
+        {
+          "id": "create",
+          "action": "click",
+          "target": [
+            {
+              "role": "tabpanel",
+              "name": "API keys"
+            },
+            {
+              "role": "button",
+              "name": "Create API key",
+              "exact": true,
+              "nth": 0
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Create API key",
+            "exact": true,
+            "child": {
+              "role": "textbox",
+              "name": "Name"
+            }
+          },
+          "caption": "Select Create API key",
+          "narration": "Select Create API key."
+        },
+        {
+          "id": "name",
+          "action": "fill",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create API key",
+              "exact": true
+            },
+            {
+              "role": "textbox",
+              "name": "Name"
+            }
+          ],
+          "value": "{key}",
+          "caption": "Enter a name",
+          "narration": "Enter a name that tells which script uses the key."
+        },
+        {
+          "id": "expiration",
+          "action": "show",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create API key",
+              "exact": true
+            },
+            {
+              "text": "Without one, the key never expires."
+            }
+          ],
+          "caption": "An expiration is optional",
+          "narration": "An expiration is optional: without one, the key never expires."
+        },
+        {
+          "id": "submit-key",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create API key",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Create API key",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "API key created",
+            "exact": true
+          },
+          "caption": "Select Create API key in the dialog",
+          "narration": "Select Create API key to create it."
+        },
+        {
+          "id": "key",
+          "action": "show",
+          "target": {
+            "role": "dialog",
+            "name": "API key created",
+            "exact": true
+          },
+          "zoom": 1.2,
+          "caption": "Sentinel shows the key only once",
+          "narration": "Copy the key now, and keep it safe: Sentinel shows it only this once."
+        },
+        {
+          "id": "close",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "API key created",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Close",
+              "exact": true
+            }
+          ],
+          "waitFor": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "text": "{key}",
+              "exact": true
+            }
+          ],
+          "caption": "Select Close",
+          "narration": "Select Close once you have copied it: the table lists the key by its name."
+        }
+      ]
+    },
+    {
+      "title": "Your account events",
+      "steps": [
+        {
+          "id": "identity",
+          "action": "click",
+          "target": [
+            {
+              "role": "tablist",
+              "name": "User"
+            },
+            {
+              "role": "tab",
+              "name": "Identity audit log"
+            }
+          ],
+          "waitForUrl": "^/users/{user}/identity-audit-log$",
+          "waitFor": {
+            "role": "tabpanel",
+            "name": "Identity audit log",
+            "child": {
+              "text": "created the API key {key}"
+            }
+          },
+          "caption": "Open the tab Identity audit log",
+          "narration": "Open the tab Identity audit log for the changes to your account, and who made them."
+        },
+        {
+          "id": "key-event",
+          "action": "show",
+          "target": [
+            {
+              "role": "tabpanel",
+              "name": "Identity audit log"
+            },
+            {
+              "role": "listitem",
+              "nth": 0
+            }
+          ],
+          "zoom": 1,
+          "caption": "Your new key shows as an event",
+          "narration": "Your new key shows here, as do the roles that an administrator gave you."
+        }
+      ]
+    }
+  ]
+}

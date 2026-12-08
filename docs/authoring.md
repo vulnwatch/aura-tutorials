@@ -103,9 +103,9 @@ under a minute, a workflow one of several minutes in chapters.
 | Field | Actions | Meaning |
 |---|---|---|
 | `id` | All | Unique in the script, lowercase words joined by hyphens; a step of a flow gets the flow's id as a prefix |
-| `action` | All | `goto`, `fill`, `click`, `press`, or `show` |
+| `action` | All | `goto`, `fill`, `click`, `hover`, `press`, or `show` |
 | `path` | `goto` | The path to open, such as `/login` |
-| `target` | `fill`, `click`; optional for `press` and `show` | The element that the step acts on or points at (Locators and Waits) |
+| `target` | `fill`, `click`, `hover`; optional for `press` and `show` | The element that the step acts on or points at (Locators and Waits) |
 | `value` | `fill` | The text to type, one screenshot per character |
 | `key` | `press` | The key, as Playwright names it, such as `Enter` or `Escape`; the video shows it on a keycap |
 | `waitFor`, `waitForUrl` | All | What must hold after the action before its screenshot |
@@ -121,6 +121,9 @@ The actions:
 - `fill` moves the pointer to the target, clicks it, and types the value.
 - `click` moves the pointer to the target, rings it, clicks it, and shows
   the result.
+- `hover` moves the pointer to the target, rings it, and rests on it without
+  a click, and shows what the rest shows, such as the preview of a user; the
+  pointer stays there until the next step moves or hides it.
 - `press` presses a key, in the target when there is one, and shows the
   result.
 - `show` points at the target, scrolled into view, with a ring and a zoom,
@@ -178,7 +181,9 @@ the example dataset. An unknown variable fails the validation.
   "Select" for a button or a link, by the name that its text gives, or that
   the UI gives an icon button (Narration) ("Select Sign in");
   "Open" for a tab, a view, or a Ticket ("Open the tab References", "Open the
-  Ticket"); "Enter" for a value typed into a field ("Enter your username");
+  Ticket"); "Point to" for the pointer that rests on an element without a
+  click, with what it shows ("Point to the assignee to see who they are");
+  "Enter" for a value typed into a field ("Enter your username");
   and "Press" for a key, with its purpose ("Press Escape to close it").
 - **Systems behind Sentinel**: titles, subtitles, chapter titles, captions,
   narrations, and outros name what the viewer sees and works with: Aura, its
@@ -196,8 +201,8 @@ the example dataset. An unknown variable fails the validation.
   profile. The narration of a click starts with its action, "Select" or
   "Open", names what it selects or opens next, and gives its purpose, when
   it has one, after that ("Select Filters to narrow the list."), because the click lands early
-  in the sentence (Narration, Timing); the validation fails on another
-  start. A click on a control that shows an icon and no words, such as an
+  in the sentence (Narration, Timing); the narration of a hover likewise
+  starts with "Point to"; the validation fails on another start. A click on a control that shows an icon and no words, such as an
   icon button or an icon with a count, names it as the UI does, with the
   record that its name holds put in words or left out ("the actions of the
   package", "Edit reference"), then, the first time the video selects it,
@@ -256,7 +261,8 @@ text as subtitles.
   named the action while the pointer waits on the ringed target
   (`CLICK_AFTER_VOICE_START`); its result then shows while the voice reads
   the rest of the sentence, and for at least 2.5 s after the click, unless
-  the step names a shorter `hold`.
+  the step names a shorter `hold`. What a hover shows appears 0.6 s after
+  the pointer arrives on its target (`HOVER_REST`), while the voice reads.
 - **Subtitles**: `out/<id>/<id>.vtt`, WebVTT, the narrations while the voice
   reads them, a long one in cues of at most 84 characters, where a player
   puts them, at the bottom of the video, or at the top during a step whose

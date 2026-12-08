@@ -4,9 +4,21 @@
       "text": "Select Mark as duplicate: the Ticket becomes Duplicated, and leaves the queue.",
       "duration": 4.876
     },
+    "016d39749c252dd406225cc6": {
+      "text": "Select Edit roles.",
+      "duration": 1.44
+    },
     "020b78907947d31acdd47331": {
       "text": "The dialog shows the automatic priority and what it is based on, then each priority with its meaning.",
       "duration": 6.223
+    },
+    "03a03db98ec3053bcbb35beb": {
+      "text": "The audit log of a Ticket names who made each change, such as the bot account of a scanner.",
+      "duration": 5.155
+    },
+    "0708e63748396697f7e24eca": {
+      "text": "Select API keys to keep the events of the keys.",
+      "duration": 3.019
     },
     "090a9a5edc4da279733b098c": {
       "text": "Select P2, to remediate with high urgency.",
@@ -76,9 +88,17 @@
       "text": "Taking a new Ticket moves it to Analysis, and out of the queue.",
       "duration": 3.344
     },
+    "17c071454315a206e8a31116": {
+      "text": "Select API keys to open the keys of the bot account.",
+      "duration": 3.204
+    },
     "1a92520ea5ca1830a694c74a": {
       "text": "Select CNA policy, a value of the ignore reason filter, for the Tickets that the auto-ignore policy of their CNA ignored without review, so that you review them.",
       "duration": 10.403
+    },
+    "1aaa7772e6dea8a26f28fb5b": {
+      "text": "Enter a value, such as a package, to find the actions that recorded it.",
+      "duration": 4.783
     },
     "1aab47d6e1312b325fc9b9c4": {
       "text": "Select Tickets in the sidebar to return to the queue.",
@@ -92,17 +112,37 @@
       "text": "Select Ignore to stop working the Ticket, with a reason.",
       "duration": 3.204
     },
+    "1c2b216b07cc4a82ea0aac46": {
+      "text": "Press Escape to close the preview.",
+      "duration": 1.625
+    },
+    "1de5a6009ea5cf109ef17ff1": {
+      "text": "Enter a name that tells which script uses the key.",
+      "duration": 2.972
+    },
     "1de84779525af6a52e8fe867": {
       "text": "When the package has maintainers, Aura asks first: they would stop seeing the Ticket, unless a role, an access grant, or another of their packages lets them, and Restore would give them access back.",
       "duration": 11.564
+    },
+    "1e571fcc48f6e2a6a33e7964": {
+      "text": "Select Unlock.",
+      "duration": 1.068
     },
     "1e6155e494e0a806fd1e0651": {
       "text": "Press Enter to keep the Tickets of the view that match.",
       "duration": 2.74
     },
+    "200a96446512e84deabff6ec": {
+      "text": "Your page shows your name, your username, your email, and your roles, as every user sees them.",
+      "duration": 5.294
+    },
     "21f9f0b4a5465446aa1941cf": {
       "text": "What you write here takes the place of the text of the CVE for every user. The CVE keeps its own.",
       "duration": 6.316
+    },
+    "247e774c89d72cadc2d689ac": {
+      "text": "Scripts that still use the old key stop working at once, and a revocation can't be undone.",
+      "duration": 5.294
     },
     "27e0c613868403371054e722": {
       "text": "Select Override priority to change it.",
@@ -124,6 +164,14 @@
       "text": "Enter a description: what the issue is, who reported it, and where it is discussed.",
       "duration": 5.573
     },
+    "2a234433a9d0ec605c96006e": {
+      "text": "Select Restricted analyst to remove that role.",
+      "duration": 2.74
+    },
+    "2b5cf2ba1698f90ef4ddc7c5": {
+      "text": "The key shows as Revoked, with when you revoked it.",
+      "duration": 3.111
+    },
     "2b60e02d6c1f925995db0482": {
       "text": "Open the first Ticket of the queue by selecting its identifier.",
       "duration": 3.39
@@ -135,6 +183,18 @@
     "2e6fc3deb491ca40e596e72d": {
       "text": "A lock and the label Confidential now mark the Ticket.",
       "duration": 3.251
+    },
+    "2f17d6856995ce78d909d91d": {
+      "text": "Activity lists your own actions on Tickets, by day and then by Ticket, so that you find what you did, even on a Ticket that you no longer remember.",
+      "duration": 8.963
+    },
+    "2ff33115134548030d13d8bd": {
+      "text": "An expiration is optional: without one, the key never expires.",
+      "duration": 4.133
+    },
+    "305d25db167d66d1ce43211a": {
+      "text": "Select Revoke API key, the circled cross on the row of the key, such as for a key that leaked.",
+      "duration": 5.573
     },
     "316c6d7f30e7d433a022482c": {
       "text": "The grant shows below, with who granted it and when, and Revoke access to end it.",
@@ -156,9 +216,17 @@
       "text": "Open the view Embargo for the confidential Tickets, sorted by Coordinated Release Date, the earliest first.",
       "duration": 6.873
     },
+    "353689f5a249160130c79f5f": {
+      "text": "As an administrator, you land on Profile: how the user signs in, which Tickets they can be the assignee of, and their last sign-in.",
+      "duration": 8.452
+    },
     "3539b78ba6bf10fd13f205a4": {
       "text": "Select Add reference: the reference joins the table, with the source Manual.",
       "duration": 5.108
+    },
+    "3561abbc5f44bd0b47e71362": {
+      "text": "Select Close: both keys work until you revoke one.",
+      "duration": 3.39
     },
     "357ec1ee2e8b6b1051f2e7ca": {
       "text": "Select Analysis, a value of the status filter: the list follows at once.",
@@ -167,6 +235,14 @@
     "35b6ca9986180c1e1c6a76ba": {
       "text": "Open the tab Audit log for the history of the Ticket, the newest events first.",
       "duration": 4.876
+    },
+    "36a218ac2f6073f6f73e51fd": {
+      "text": "Select Close once you have copied it: the table lists the key by its name.",
+      "duration": 4.598
+    },
+    "36fb2d63abc7d12c6332427f": {
+      "text": "Enter the new password: Sentinel doesn't send it, so you give it to the user yourself.",
+      "duration": 5.155
     },
     "37663222db1c9c01380c60d9": {
       "text": "The Ticket opens on its Overview, below its status and priority: its title and description, its CVE, its packages, and its details.",
@@ -191,6 +267,10 @@
     "3b8b3b507b6d4ce1dca5cc1e": {
       "text": "Enter its CVE ID.",
       "duration": 1.579
+    },
+    "428558ec0de86fe442b7ca66": {
+      "text": "Before you deactivate a user, Aura says what Sentinel does at once, such as the Tickets that it unassigns.",
+      "duration": 6.502
     },
     "429ca952c5ddd715c13a33a0": {
       "text": "Open another Ticket of the queue.",
@@ -228,6 +308,10 @@
       "text": "Press Escape to close them.",
       "duration": 1.579
     },
+    "50c2abafee8498a140c29b7e": {
+      "text": "Select Reset password.",
+      "duration": 1.486
+    },
     "5170dd378d6016b5a4330248": {
       "text": "The embargo of this Ticket ends at its Coordinated Release Date, and its deadlines lead up to that date.",
       "duration": 6.13
@@ -243,6 +327,14 @@
     "52b9c24ef304916aae166621": {
       "text": "Select Close.",
       "duration": 1.3
+    },
+    "53b3ccb353902622bb788d35": {
+      "text": "You can revoke these keys, but only the owner of a key can create it.",
+      "duration": 4.087
+    },
+    "5530d4d1b8f3b58e4b9b6856": {
+      "text": "Your name, at the bottom of the sidebar, opens the account menu, which leads to your own page.",
+      "duration": 5.248
     },
     "5543124c9bfb2abff1aaa222": {
       "text": "Select Dismiss, the cross at the end of the message, to close it.",
@@ -267,6 +359,10 @@
     "5e97d09fe73938449fa00dfe": {
       "text": "Select the phases of the track, the circles of its pipeline, for their deadlines: here, the submission is overdue.",
       "duration": 7.245
+    },
+    "5f16ff71efc7474fd0c420ca": {
+      "text": "Select the bot account to open its page, on the tab Profile.",
+      "duration": 3.437
     },
     "5fb825a2dc48acd5a6786b78": {
       "text": "Use the description of the CVE is checked, since the Ticket has no description of its own: the text of the CVE shows.",
@@ -332,6 +428,14 @@
       "text": "Select the Ticket that matches.",
       "duration": 1.904
     },
+    "76a8a12f56a1c5932a80d5a5": {
+      "text": "Select the assignee of a Ticket to open the page of the user.",
+      "duration": 3.297
+    },
+    "7762ac1f0a3bd9110e52d09c": {
+      "text": "Failed sign-ins lock an account. Sentinel doesn't say whether this one is locked: unlocking clears its failed sign-ins either way.",
+      "duration": 7.988
+    },
     "7911e4883b8f1d2a340bf31a": {
       "text": "Select the package.",
       "duration": 1.347
@@ -360,9 +464,17 @@
       "text": "Enter the CVE ID: the search finds Tickets by their identifier, their CVE, their title, or their packages.",
       "duration": 7.709
     },
+    "836880ded6bec1f6ffedcbd5": {
+      "text": "Select Vulnerability analyst, the role that works on every Ticket and manages confidentiality.",
+      "duration": 5.805
+    },
     "836e8337fabf12ed6e4c2c13": {
       "text": "Select the actions of the package again.",
       "duration": 2.322
+    },
+    "838eec3e8572b265c15f8dac": {
+      "text": "Point to the bot account to see its preview: the label Bot, and its role.",
+      "duration": 4.598
     },
     "8417e05c8818ffdfc069400d": {
       "text": "Select the user.",
@@ -379,6 +491,10 @@
     "864498c1f782ba0d68c396df": {
       "text": "The tree hides the package, and a message says so.",
       "duration": 3.019
+    },
+    "87516011504d0234c23fd04e": {
+      "text": "The old key shows as Revoked, with when and by whom, and its name is free for a new key.",
+      "duration": 6.084
     },
     "87eacffc1a8940f3b5ad124a": {
       "text": "Enter the name of the user, here a reader without a role.",
@@ -424,13 +540,29 @@
       "text": "This Ticket has a title of its own, beside the title and the description that Sentinel fetches for its CVE.",
       "duration": 6.594
     },
+    "9331701a760633dd2f6512de": {
+      "text": "Select Reset password again to confirm: the sessions of the user end at once.",
+      "duration": 5.433
+    },
     "957812851d66d2b9dea2426c": {
       "text": "Select Make confidential, the last item of the menu.",
       "duration": 3.39
     },
+    "95a069184aca0b50bf9bf2aa": {
+      "text": "The bot account created the key, and you revoked it.",
+      "duration": 3.065
+    },
     "97636cc51facc711884a81ec": {
       "text": "Select Save: the Ticket is now Critical, with the automatic priority P2.",
       "duration": 5.062
+    },
+    "9952648aea8357b1ac647e90": {
+      "text": "Select Remove role to confirm: Profile shows the new role.",
+      "duration": 3.762
+    },
+    "9c496ce47247dc65ef4a1b82": {
+      "text": "Select the maintainers of a package, the icon and the count next to its name, to list them.",
+      "duration": 5.387
     },
     "9d069cfc971f8016c31d232c": {
       "text": "Select QA, or another overdue count of the attention summary, to find late work in the All view.",
@@ -448,13 +580,25 @@
       "text": "Its details link to the original. Revert duplicate, in Actions, undoes the change.",
       "duration": 5.108
     },
+    "a0d5f43c962b68ffa4a294de": {
+      "text": "Open the tab Identity audit log for the changes to your account, and who made them.",
+      "duration": 4.505
+    },
     "a1758f1460b1e3946205a608": {
       "text": "Open the link that an analyst shares with you: it leads to the Ticket.",
       "duration": 4.133
     },
+    "a1f8f4ee405f8c92a1474c78": {
+      "text": "Roles lists each role of the user, with who assigned it, and when.",
+      "duration": 4.69
+    },
     "a2278fab73fb90c65683e00a": {
       "text": "Here, the link searches for a package and keeps the Analyzed Tickets.",
       "duration": 4.04
+    },
+    "a2734f19db66787447ddf43c": {
+      "text": "Copy the new key into the settings of the scanner now: Sentinel shows it only this once.",
+      "duration": 5.294
     },
     "a290ccc686f07735f3bd9a29": {
       "text": "No action removes a CVE from a Ticket, so Aura asks first, and says what changes.",
@@ -463,6 +607,10 @@
     "a373ad9aedbb1a2a519136dc": {
       "text": "Select Associate CVE once the issue of the Ticket has a CVE.",
       "duration": 3.947
+    },
+    "a3db2af2a0c6c9422d9fab14": {
+      "text": "This is the key that the scanner holds. To replace it, create the new key first, so that the scanner never stops.",
+      "duration": 7.523
     },
     "a444935bb3b8d92151d08706": {
       "text": "Enter a title, which the table shows above the address.",
@@ -484,9 +632,17 @@
       "text": "Without a CVE, the menu adds Set severity and Associate CVE.",
       "duration": 4.087
     },
+    "a72b015b1c92218dd18c6d02": {
+      "text": "Point to the assignee of the Ticket to see who they are: a preview shows their name, their username, and their roles.",
+      "duration": 6.78
+    },
     "a7880e3467539d4a9f6ec53c": {
       "text": "Select Alice Smith to keep the Tickets assigned to that analyst.",
       "duration": 3.437
+    },
+    "a85c5f8c37e5fa49756410d5": {
+      "text": "Select the maintainer to open their page.",
+      "duration": 2.322
     },
     "a9a815e13289975e44326741": {
       "text": "Open the tab References for the advisories, patches, and other pages about the Ticket.",
@@ -496,13 +652,25 @@
       "text": "Title holds the Ticket's own title. Below it, Use the title of the CVE shows the title that the CVE has.",
       "duration": 7.198
     },
+    "ab0a684612282aa8d44e4fb8": {
+      "text": "Open the tab API keys, for the keys with which your scripts use Sentinel's API.",
+      "duration": 4.97
+    },
     "abf7459f5f166715ba308245": {
       "text": "Select Analyzed too, to keep the Tickets that have either status.",
       "duration": 3.855
     },
+    "ac113dbd559090903f0160b6": {
+      "text": "The page shows the name, the username, the email, and the roles of the user, as every user sees them. Only Grace Hill and the administrators see more here.",
+      "duration": 10.031
+    },
     "ade525849e2503b61d0cd359": {
       "text": "Select Ignore: the Ticket becomes Ignored, and leaves the queue.",
       "duration": 4.133
+    },
+    "aee6a2169c317574825deca8": {
+      "text": "Select Deactivate: the user can no longer sign in, and shows as Inactive.",
+      "duration": 4.83
     },
     "b1a0fc3ffd50ed96e02c40df": {
       "text": "Open a third Ticket of the queue.",
@@ -528,9 +696,17 @@
       "text": "Each reason says when it applies: Not shipped, when SUSE ships none of the affected software, or Other.",
       "duration": 7.338
     },
+    "b9d8f95e72534b51862cdbe6": {
+      "text": "Enter the name of the new key.",
+      "duration": 1.858
+    },
     "babbf2926812ad5dd357a725": {
       "text": "With a CVE ID, Severity shows From the CVE: Sentinel derives it from the CVSS assessments of the CVE. Without one, you choose it.",
       "duration": 9.242
+    },
+    "bb07f27882bf6272b6d618c7": {
+      "text": "Select Revoke API key to confirm.",
+      "duration": 2.461
     },
     "bbb5549ce8cbdd338fabf94e": {
       "text": "Select Save.",
@@ -544,6 +720,10 @@
       "text": "Select the priority of a Ticket to see its explanation.",
       "duration": 3.204
     },
+    "be5ce73554706a647aca6195": {
+      "text": "Enter it again, to confirm it.",
+      "duration": 1.95
+    },
     "be8c2ccc55cccfe4bffe8c43": {
       "text": "The package tree shows each package of the Ticket, its tracks, and their Products: here, the track is Fixed.",
       "duration": 6.827
@@ -555,6 +735,14 @@
     "c0fbd589f3bb47ffd7cb0141": {
       "text": "Select Not affected when the issue doesn't affect the track: it has no work left.",
       "duration": 4.83
+    },
+    "c14833c140eb00b1c9ac7a98": {
+      "text": "Select Create API key to create it.",
+      "duration": 2.508
+    },
+    "c15085def56cf1e0d5e4a769": {
+      "text": "Each action shows under its Ticket, whose identifier leads to it.",
+      "duration": 4.412
     },
     "c1b1c77394d6409065cc9c03": {
       "text": "Select Actor: it lists System, then the users who acted on the Ticket.",
@@ -572,13 +760,25 @@
       "text": "The field suggests the Tickets that match by identifier, by CVE, by title, or by package.",
       "duration": 5.944
     },
+    "c5b6e90558bb303b30a4d353": {
+      "text": "Select Create API key.",
+      "duration": 1.672
+    },
     "c6650f6bafdff7ee654259a9": {
       "text": "Aura asks first: every user can then see the Ticket, which can't be undone, and its access grants are deleted.",
       "duration": 7.059
     },
+    "c76546da2811ef9d1fb4297c": {
+      "text": "Select Revoke API key, the circled cross on the row of the old key, once the scanner uses the new one.",
+      "duration": 5.619
+    },
     "ca0afced7b159d153587a143": {
       "text": "Open the view All, whose filters include the ignore reason.",
       "duration": 3.297
+    },
+    "cb4f557a977a300c34abd4ee": {
+      "text": "Select Filters to narrow the events by kind or by period.",
+      "duration": 3.576
     },
     "cb68500f0966013ea9a2848d": {
       "text": "Select Delete reference to confirm, since it can't be undone.",
@@ -600,6 +800,10 @@
       "text": "Each event says who changed what, and when: a user, or System for what Sentinel did by itself.",
       "duration": 6.223
     },
+    "d0d931f2f48d6b1499115bda": {
+      "text": "Removing a role can end access, so Aura asks first, and says what the change takes away and gives.",
+      "duration": 6.641
+    },
     "d32d5e22b68777f27aeef0a7": {
       "text": "Select Cancel to keep the package.",
       "duration": 2.138
@@ -612,6 +816,10 @@
       "text": "Select Create Ticket, at the end of the heading row, for an issue that Sentinel doesn't know yet, such as a CVE under embargo.",
       "duration": 7.802
     },
+    "d72b79d954c8b272d1d521e7": {
+      "text": "Select Account to open your own page.",
+      "duration": 2.322
+    },
     "d73b89e5d2997acac44ca9d7": {
       "text": "This Ticket, created by hand, has no CVE, so you set its severity.",
       "duration": 3.994
@@ -623,6 +831,10 @@
     "d811b7ce199165b61d8fa682": {
       "text": "A queue is sorted by priority, then by deadline, so its most urgent Ticket comes first.",
       "duration": 5.526
+    },
+    "d8973a6f42a32dafa9990023": {
+      "text": "Select Reactivate when the user returns: their revoked API keys and unassigned Tickets stay as they are.",
+      "duration": 6.41
     },
     "dc0854fa5408fdc2ebd16a27": {
       "text": "Select a Product to see whether its fix is released.",
@@ -640,6 +852,10 @@
       "text": "Select Exclude when the package doesn't concern the Ticket.",
       "duration": 3.297
     },
+    "e3ad3cf8c5a1786576d11912": {
+      "text": "Open the tab API keys for the keys of the bot account.",
+      "duration": 3.297
+    },
     "e4198e22672905e2c4ac7c77": {
       "text": "Aura says who keeps seeing the Ticket: vulnerability analysts and administrators, who see every Ticket, and the maintainers of its packages that are not excluded. Every other user loses access.",
       "duration": 11.982
@@ -647,6 +863,10 @@
     "e4d330b75f3d99737348dbc1": {
       "text": "Select Add reference.",
       "duration": 1.533
+    },
+    "e5fd2ca181cdb0857745dfd8": {
+      "text": "Select Unlock: if failed sign-ins had locked the account, the user can sign in again at once.",
+      "duration": 6.13
     },
     "e6136c8b743df36e6dcba01d": {
       "text": "Select Actions.",
@@ -668,9 +888,25 @@
       "text": "Select Patch to set the type yourself.",
       "duration": 2.368
     },
+    "eaa1fb631b1f3f0f856bd05d": {
+      "text": "Press Enter to keep the actions that match.",
+      "duration": 2.461
+    },
+    "ebaa1ed8bfe27cae59308275": {
+      "text": "Copy the key now, and keep it safe: Sentinel shows it only this once.",
+      "duration": 4.644
+    },
+    "ebd68488de206838c09a7c31": {
+      "text": "When you sign in as the bot account, its name, at the bottom of the sidebar, opens its account menu.",
+      "duration": 6.177
+    },
     "ebef5e199826b316480f528d": {
       "text": "As an analyst, you land on the New view, the queue of the new Tickets that no analyst has taken yet.",
       "duration": 6.084
+    },
+    "ec1e1ddd335bffa6464a5f5f": {
+      "text": "Select Deactivate.",
+      "duration": 1.486
     },
     "ec6afb983cc8cf3741bb0fc0": {
       "text": "Sentinel Aura opens the Ticket list in its All view: every Ticket that you can see, the most recently modified first.",
@@ -716,6 +952,14 @@
       "text": "The field lists the active users who match.",
       "duration": 2.786
     },
+    "faaa5d3e18aa765ad0aaf3cf": {
+      "text": "Your new key shows here, as do the roles that an administrator gave you.",
+      "duration": 4.412
+    },
+    "fb55314263dc94223f1a9bdb": {
+      "text": "Select Revoke API key to confirm: scripts that use the key stop working at once.",
+      "duration": 5.016
+    },
     "fce3efd04843710c0531dc00": {
       "text": "The SUSE assessment of the CVE sets the severity of the Ticket, and the eligibility score of the Products.",
       "duration": 6.641
@@ -728,9 +972,17 @@
       "text": "Select Associate CVE.",
       "duration": 1.672
     },
+    "ff1efe117c77f0efb8fd4386": {
+      "text": "Point to a maintainer to see their roles: like most maintainers, Grace Hill holds none.",
+      "duration": 5.573
+    },
     "ff5deae739a04fbb9bfc6362": {
       "text": "Aura says that Save removes the Ticket's own title. The audit log keeps it.",
       "duration": 4.505
+    },
+    "fff380793cf5ebae2eb158f6": {
+      "text": "Open the tab Identity audit log for the changes to the account, and who made them.",
+      "duration": 4.83
     }
   }
 }

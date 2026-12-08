@@ -1,0 +1,170 @@
+{
+  "title": "Learn who a user is",
+  "subtitle": "The preview of a user, and the page of a user",
+  "outro": {
+    "title": "The users of a Ticket lead to their page",
+    "subtitle": "The assignee, the maintainers, the participants, and the actors of the audit log."
+  },
+  "user": "hgray",
+  "covers": [
+    "learn-about-a-user"
+  ],
+  "vars": {
+    "ticket": "SNTL-12",
+    "assignee": "Alice Smith",
+    "package": "fictional-openssl",
+    "maintainer": "Grace Hill",
+    "maintainerlink": "Grace Hill @ghill",
+    "username": "ghill",
+    "email": "grace.hill@example.com"
+  },
+  "setup": [
+    {
+      "include": "sign-in"
+    },
+    {
+      "include": "go-to-ticket"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "A user's preview",
+      "steps": [
+        {
+          "id": "assignee",
+          "action": "hover",
+          "target": [
+            {
+              "role": "region",
+              "name": "Details",
+              "exact": true
+            },
+            {
+              "role": "link",
+              "name": "{assignee}",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "{assignee}",
+            "exact": true,
+            "child": {
+              "text": "Vulnerability analyst",
+              "exact": true
+            }
+          },
+          "caption": "Point to the assignee to see their preview",
+          "narration": "Point to the assignee of the Ticket to see who they are: a preview shows their name, their username, and their roles."
+        },
+        {
+          "id": "close-preview",
+          "action": "press",
+          "key": "Escape",
+          "caption": "Press Escape to close the preview",
+          "narration": "Press Escape to close the preview."
+        },
+        {
+          "id": "maintainers",
+          "action": "click",
+          "target": [
+            {
+              "role": "region",
+              "name": "Packages",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "2 maintainers of {package}",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Maintainers of {package}",
+            "child": {
+              "role": "link",
+              "name": "{maintainerlink}",
+              "exact": true
+            }
+          },
+          "caption": "Select the maintainers of a package",
+          "narration": "Select the maintainers of a package, the icon and the count next to its name, to list them."
+        },
+        {
+          "id": "maintainer",
+          "action": "hover",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Maintainers of {package}"
+            },
+            {
+              "role": "link",
+              "name": "{maintainerlink}",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "{maintainer}",
+            "exact": true,
+            "child": {
+              "text": "No roles",
+              "exact": true
+            }
+          },
+          "caption": "Point to a maintainer to see their roles",
+          "narration": "Point to a maintainer to see their roles: like most maintainers, Grace Hill holds none."
+        }
+      ]
+    },
+    {
+      "title": "A user's page",
+      "steps": [
+        {
+          "id": "maintainer-page",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Maintainers of {package}"
+            },
+            {
+              "role": "link",
+              "name": "{maintainerlink}",
+              "exact": true
+            }
+          ],
+          "waitForUrl": "^/users/{username}$",
+          "waitFor": {
+            "role": "main",
+            "child": {
+              "role": "heading",
+              "name": "{maintainer}",
+              "level": 1,
+              "exact": true
+            }
+          },
+          "caption": "Select the maintainer to open their page",
+          "narration": "Select the maintainer to open their page."
+        },
+        {
+          "id": "heading",
+          "action": "show",
+          "target": [
+            {
+              "role": "main"
+            },
+            {
+              "text": "{email}",
+              "exact": true
+            }
+          ],
+          "caption": "The page shows who the user is",
+          "narration": "The page shows the name, the username, the email, and the roles of the user, as every user sees them. Only Grace Hill and the administrators see more here."
+        }
+      ]
+    }
+  ]
+}
