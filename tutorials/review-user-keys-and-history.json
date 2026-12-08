@@ -1,0 +1,541 @@
+{
+  "title": "Review the API keys of a user",
+  "subtitle": "Revoke a key, and read the events of the account",
+  "outro": {
+    "title": "The account's events show who changed it",
+    "subtitle": "Identity audit log also records the changes to the roles and the profile."
+  },
+  "user": "jdoe",
+  "covers": [
+    "review-api-keys-and-identity-log",
+    "learn-about-a-user"
+  ],
+  "changesData": true,
+  "vars": {
+    "bot": "security-scanner",
+    "botname": "Security Scanner",
+    "actor": "Security Scanner Bot",
+    "key": "scanner.v1",
+    "ticket": "SNTL-10",
+    "reference": "added the reference https://scanner.example.com/findings/CVE-2099-0010"
+  },
+  "setup": [
+    {
+      "include": "sign-in",
+      "with": {
+        "user": "security-scanner"
+      }
+    },
+    {
+      "id": "setup-keys",
+      "action": "goto",
+      "path": "/users/me/api-keys",
+      "waitFor": {
+        "role": "tabpanel",
+        "name": "API keys",
+        "child": {
+          "text": "No API keys.",
+          "exact": true
+        }
+      }
+    },
+    {
+      "id": "setup-create",
+      "action": "click",
+      "target": [
+        {
+          "role": "tabpanel",
+          "name": "API keys"
+        },
+        {
+          "role": "button",
+          "name": "Create API key",
+          "exact": true,
+          "nth": 0
+        }
+      ],
+      "waitFor": {
+        "role": "dialog",
+        "name": "Create API key",
+        "exact": true,
+        "child": {
+          "role": "textbox",
+          "name": "Name"
+        }
+      }
+    },
+    {
+      "id": "setup-name",
+      "action": "fill",
+      "target": [
+        {
+          "role": "dialog",
+          "name": "Create API key",
+          "exact": true
+        },
+        {
+          "role": "textbox",
+          "name": "Name"
+        }
+      ],
+      "value": "{key}"
+    },
+    {
+      "id": "setup-submit",
+      "action": "click",
+      "target": [
+        {
+          "role": "dialog",
+          "name": "Create API key",
+          "exact": true
+        },
+        {
+          "role": "button",
+          "name": "Create API key",
+          "exact": true
+        }
+      ],
+      "waitFor": {
+        "role": "dialog",
+        "name": "API key created",
+        "exact": true
+      }
+    },
+    {
+      "id": "setup-close",
+      "action": "click",
+      "target": [
+        {
+          "role": "dialog",
+          "name": "API key created",
+          "exact": true
+        },
+        {
+          "role": "button",
+          "name": "Close",
+          "exact": true
+        }
+      ],
+      "waitFor": [
+        {
+          "role": "grid",
+          "name": "API keys"
+        },
+        {
+          "text": "{key}",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "id": "setup-account",
+      "action": "click",
+      "target": [
+        {
+          "role": "navigation",
+          "name": "Main"
+        },
+        {
+          "role": "button",
+          "name": "{botname}"
+        }
+      ],
+      "waitFor": {
+        "role": "menu",
+        "name": "{botname}",
+        "child": {
+          "role": "menuitem",
+          "name": "Sign out",
+          "exact": true
+        }
+      }
+    },
+    {
+      "id": "setup-sign-out",
+      "action": "click",
+      "target": [
+        {
+          "role": "menu",
+          "name": "{botname}"
+        },
+        {
+          "role": "menuitem",
+          "name": "Sign out",
+          "exact": true
+        }
+      ],
+      "waitForUrl": "^/login$",
+      "waitFor": {
+        "role": "heading",
+        "name": "Sign in",
+        "level": 1
+      }
+    },
+    {
+      "id": "setup-username",
+      "action": "fill",
+      "target": {
+        "role": "textbox",
+        "name": "Username"
+      },
+      "value": "{user}"
+    },
+    {
+      "id": "setup-password",
+      "action": "fill",
+      "target": {
+        "label": "Password"
+      },
+      "value": "{password}"
+    },
+    {
+      "id": "setup-sign-in",
+      "action": "click",
+      "target": {
+        "role": "button",
+        "name": "Sign in"
+      },
+      "waitForUrl": "^/tickets$",
+      "waitFor": [
+        {
+          "role": "heading",
+          "name": "Tickets",
+          "level": 1
+        },
+        {
+          "role": "tablist",
+          "name": "Views",
+          "child": {
+            "role": "tab"
+          },
+          "allHaveText": "\\s\\d[\\d,]*$"
+        },
+        {
+          "role": "list",
+          "name": "Needs attention",
+          "child": {
+            "role": "link"
+          },
+          "allHaveText": "^\\d[\\d,]*\\s"
+        },
+        {
+          "role": "list",
+          "name": "Needs attention",
+          "child": {
+            "role": "listitem"
+          },
+          "allHaveText": "^(\\d[\\d,]*\\s|– |Overdue)"
+        },
+        {
+          "role": "grid",
+          "name": "Tickets",
+          "child": {
+            "role": "rowheader"
+          }
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Find the user",
+      "steps": [
+        {
+          "id": "audit-log",
+          "action": "goto",
+          "path": "/tickets/{ticket}/audit-log",
+          "waitFor": {
+            "role": "tabpanel",
+            "name": "Audit log",
+            "child": {
+              "text": "{reference}"
+            }
+          },
+          "caption": "The audit log names who acted",
+          "narration": "The audit log of a Ticket names who made each change, such as the bot account of a scanner."
+        },
+        {
+          "id": "actor",
+          "action": "hover",
+          "target": [
+            {
+              "role": "tabpanel",
+              "name": "Audit log"
+            },
+            {
+              "role": "link",
+              "name": "{actor}",
+              "exact": true,
+              "nth": 0
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "{botname}",
+            "exact": true,
+            "child": {
+              "text": "Restricted analyst",
+              "exact": true
+            }
+          },
+          "caption": "Point to the bot account for its preview",
+          "narration": "Point to the bot account to see its preview: the label Bot, and its role."
+        },
+        {
+          "id": "actor-page",
+          "action": "click",
+          "target": [
+            {
+              "role": "tabpanel",
+              "name": "Audit log"
+            },
+            {
+              "role": "link",
+              "name": "{actor}",
+              "exact": true,
+              "nth": 0
+            }
+          ],
+          "waitForUrl": "^/users/{bot}/profile$",
+          "waitFor": [
+            {
+              "role": "region",
+              "name": "Details",
+              "exact": true,
+              "child": {
+                "role": "term"
+              }
+            },
+            {
+              "role": "tabpanel",
+              "name": "Profile",
+              "child": {
+                "role": "grid",
+                "name": "Roles"
+              }
+            }
+          ],
+          "caption": "Select the bot account",
+          "narration": "Select the bot account to open its page, on the tab Profile."
+        }
+      ]
+    },
+    {
+      "title": "Revoke a key",
+      "steps": [
+        {
+          "id": "api-keys",
+          "action": "click",
+          "target": [
+            {
+              "role": "tablist",
+              "name": "User"
+            },
+            {
+              "role": "tab",
+              "name": "API keys"
+            }
+          ],
+          "waitForUrl": "^/users/{bot}/api-keys$",
+          "waitFor": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "text": "{key}",
+              "exact": true
+            }
+          ],
+          "caption": "Open the tab API keys",
+          "narration": "Open the tab API keys for the keys of the bot account."
+        },
+        {
+          "id": "owner-only",
+          "action": "show",
+          "target": [
+            {
+              "role": "tabpanel",
+              "name": "API keys"
+            },
+            {
+              "text": "Only the owner of an API key can create it."
+            }
+          ],
+          "caption": "Only the owner creates a key",
+          "narration": "You can revoke these keys, but only the owner of a key can create it."
+        },
+        {
+          "id": "revoke",
+          "action": "click",
+          "target": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "role": "button",
+              "name": "Revoke API key {key}",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Revoke API key {key}?",
+            "exact": true
+          },
+          "caption": "Select Revoke API key",
+          "narration": "Select Revoke API key, the circled cross on the row of the key, such as for a key that leaked."
+        },
+        {
+          "id": "confirm",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Revoke API key {key}?",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Revoke API key",
+              "exact": true
+            }
+          ],
+          "waitFor": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "role": "row",
+              "name": "{key}"
+            },
+            {
+              "role": "gridcell",
+              "name": "Revoked",
+              "exact": true
+            }
+          ],
+          "caption": "Select Revoke API key to confirm",
+          "narration": "Select Revoke API key to confirm: scripts that use the key stop working at once."
+        },
+        {
+          "id": "revoked",
+          "action": "show",
+          "target": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "role": "row",
+              "name": "{key}"
+            }
+          ],
+          "zoom": 1.2,
+          "caption": "The key shows as Revoked",
+          "narration": "The key shows as Revoked, with when you revoked it."
+        }
+      ]
+    },
+    {
+      "title": "Read the account events",
+      "steps": [
+        {
+          "id": "identity",
+          "action": "click",
+          "target": [
+            {
+              "role": "tablist",
+              "name": "User"
+            },
+            {
+              "role": "tab",
+              "name": "Identity audit log"
+            }
+          ],
+          "waitForUrl": "^/users/{bot}/identity-audit-log$",
+          "waitFor": {
+            "role": "tabpanel",
+            "name": "Identity audit log",
+            "child": {
+              "text": "revoked the API key {key}"
+            }
+          },
+          "caption": "Open the tab Identity audit log",
+          "narration": "Open the tab Identity audit log for the changes to the account, and who made them."
+        },
+        {
+          "id": "filters",
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Filters",
+            "exact": true
+          },
+          "waitFor": {
+            "role": "dialog",
+            "name": "Filters",
+            "child": {
+              "role": "group",
+              "name": "Kind"
+            }
+          },
+          "zoom": 1,
+          "caption": "Select Filters",
+          "narration": "Select Filters to narrow the events by kind or by period."
+        },
+        {
+          "id": "kind",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Filters"
+            },
+            {
+              "role": "group",
+              "name": "Kind"
+            },
+            {
+              "text": "API keys",
+              "exact": true
+            }
+          ],
+          "waitForUrl": "^/users/{bot}/identity-audit-log$",
+          "waitFor": {
+            "role": "button",
+            "name": "Filters 1 applied"
+          },
+          "caption": "Select API keys",
+          "narration": "Select API keys to keep the events of the keys."
+        },
+        {
+          "id": "close-filters",
+          "action": "press",
+          "key": "Escape",
+          "caption": "Press Escape to close the filters",
+          "narration": "Press Escape to close the filters."
+        },
+        {
+          "id": "key-events",
+          "action": "show",
+          "target": [
+            {
+              "role": "tabpanel",
+              "name": "Identity audit log"
+            },
+            {
+              "role": "list",
+              "nth": 0
+            }
+          ],
+          "zoom": 1.2,
+          "caption": "The events show who created and revoked it",
+          "narration": "The bot account created the key, and you revoked it."
+        }
+      ]
+    }
+  ]
+}

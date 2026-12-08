@@ -1,0 +1,613 @@
+{
+  "title": "Manage a user",
+  "subtitle": "Roles, password, lockout, and deactivation",
+  "outro": {
+    "title": "The account's events record these changes",
+    "subtitle": "Identity audit log, on the same page, records who changed the roles or the password, and who deactivated or reactivated the account."
+  },
+  "user": "jdoe",
+  "covers": [
+    "manage-users"
+  ],
+  "changesData": true,
+  "vars": {
+    "ticket": "SNTL-20",
+    "name": "Carol White",
+    "username": "cwhite",
+    "newpassword": "fictional-new-password"
+  },
+  "setup": [
+    {
+      "include": "sign-in"
+    },
+    {
+      "id": "setup-analysis",
+      "action": "goto",
+      "path": "/tickets?view=analysis",
+      "waitForUrl": "^/tickets$",
+      "waitFor": [
+        {
+          "role": "heading",
+          "name": "Tickets",
+          "level": 1
+        },
+        {
+          "role": "tablist",
+          "name": "Views",
+          "child": {
+            "role": "tab"
+          },
+          "allHaveText": "\\s\\d[\\d,]*$"
+        },
+        {
+          "role": "list",
+          "name": "Needs attention",
+          "child": {
+            "role": "link"
+          },
+          "allHaveText": "^\\d[\\d,]*\\s"
+        },
+        {
+          "role": "list",
+          "name": "Needs attention",
+          "child": {
+            "role": "listitem"
+          },
+          "allHaveText": "^(\\d[\\d,]*\\s|– |Overdue)"
+        },
+        {
+          "role": "grid",
+          "name": "Tickets",
+          "child": {
+            "role": "rowheader"
+          }
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Find the user",
+      "steps": [
+        {
+          "id": "assignee",
+          "action": "click",
+          "target": [
+            {
+              "role": "grid",
+              "name": "Tickets"
+            },
+            {
+              "role": "row",
+              "name": "{ticket}"
+            },
+            {
+              "role": "link",
+              "name": "{name}",
+              "exact": true
+            }
+          ],
+          "waitForUrl": "^/users/{username}/profile$",
+          "waitFor": [
+            {
+              "role": "region",
+              "name": "Details",
+              "exact": true,
+              "child": {
+                "role": "term"
+              }
+            },
+            {
+              "role": "tabpanel",
+              "name": "Profile",
+              "child": {
+                "role": "grid",
+                "name": "Roles"
+              }
+            }
+          ],
+          "caption": "Select the assignee of a Ticket",
+          "narration": "Select the assignee of a Ticket to open the page of the user."
+        },
+        {
+          "id": "profile",
+          "action": "show",
+          "target": {
+            "role": "region",
+            "name": "Details",
+            "exact": true
+          },
+          "zoom": 1.2,
+          "caption": "Profile shows the complete profile",
+          "narration": "As an administrator, you land on Profile: how the user signs in, which Tickets they can be the assignee of, and their last sign-in."
+        },
+        {
+          "id": "roles",
+          "action": "show",
+          "target": [
+            {
+              "role": "tabpanel",
+              "name": "Profile"
+            },
+            {
+              "role": "grid",
+              "name": "Roles"
+            }
+          ],
+          "zoom": 1.2,
+          "caption": "Each role says who assigned it",
+          "narration": "Roles lists each role of the user, with who assigned it, and when."
+        }
+      ]
+    },
+    {
+      "title": "Change the roles",
+      "steps": [
+        {
+          "id": "actions",
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Actions of {name}",
+            "exact": true
+          },
+          "waitFor": {
+            "role": "menu",
+            "name": "Actions of {name}",
+            "exact": true
+          },
+          "caption": "Select Actions",
+          "narration": "Select Actions, at the end of the heading row."
+        },
+        {
+          "id": "edit-roles",
+          "action": "click",
+          "target": [
+            {
+              "role": "menu",
+              "name": "Actions of {name}",
+              "exact": true
+            },
+            {
+              "role": "menuitem",
+              "name": "Edit roles…",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Edit the roles of {name}",
+            "exact": true,
+            "child": {
+              "role": "checkbox"
+            }
+          },
+          "caption": "Select Edit roles…",
+          "narration": "Select Edit roles."
+        },
+        {
+          "id": "analyst",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Edit the roles of {name}",
+              "exact": true
+            },
+            {
+              "text": "Vulnerability analyst",
+              "exact": true
+            }
+          ],
+          "caption": "Select Vulnerability analyst",
+          "narration": "Select Vulnerability analyst, the role that works on every Ticket and manages confidentiality."
+        },
+        {
+          "id": "restricted",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Edit the roles of {name}",
+              "exact": true
+            },
+            {
+              "text": "Restricted analyst",
+              "exact": true
+            }
+          ],
+          "caption": "Select Restricted analyst to remove it",
+          "narration": "Select Restricted analyst to remove that role."
+        },
+        {
+          "id": "save-roles",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Edit the roles of {name}",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Save",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Remove the role Restricted analyst from {name}?",
+            "exact": true
+          },
+          "caption": "Select Save",
+          "narration": "Select Save."
+        },
+        {
+          "id": "remove-role",
+          "action": "show",
+          "target": {
+            "role": "dialog",
+            "name": "Remove the role Restricted analyst from {name}?",
+            "exact": true
+          },
+          "caption": "Aura asks before it removes a role",
+          "narration": "Removing a role can end access, so Aura asks first, and says what the change takes away and gives."
+        },
+        {
+          "id": "confirm-roles",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Remove the role Restricted analyst from {name}?",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Remove role",
+              "exact": true
+            }
+          ],
+          "waitFor": [
+            {
+              "role": "tabpanel",
+              "name": "Profile"
+            },
+            {
+              "role": "grid",
+              "name": "Roles"
+            },
+            {
+              "role": "rowheader",
+              "name": "Vulnerability analyst"
+            }
+          ],
+          "caption": "Select Remove role",
+          "narration": "Select Remove role to confirm: Profile shows the new role."
+        }
+      ]
+    },
+    {
+      "title": "Reset the password",
+      "steps": [
+        {
+          "id": "actions-reset",
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Actions of {name}",
+            "exact": true
+          },
+          "waitFor": {
+            "role": "menu",
+            "name": "Actions of {name}",
+            "exact": true
+          },
+          "caption": "Select Actions",
+          "narration": "Select Actions."
+        },
+        {
+          "id": "reset",
+          "action": "click",
+          "target": [
+            {
+              "role": "menu",
+              "name": "Actions of {name}",
+              "exact": true
+            },
+            {
+              "role": "menuitem",
+              "name": "Reset password…",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Reset the password of {name}",
+            "exact": true
+          },
+          "caption": "Select Reset password…",
+          "narration": "Select Reset password."
+        },
+        {
+          "id": "new-password",
+          "action": "fill",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Reset the password of {name}",
+              "exact": true
+            },
+            {
+              "label": "New password",
+              "exact": true
+            }
+          ],
+          "value": "{newpassword}",
+          "caption": "Enter the new password",
+          "narration": "Enter the new password: Sentinel doesn't send it, so you give it to the user yourself."
+        },
+        {
+          "id": "confirm-password",
+          "action": "fill",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Reset the password of {name}",
+              "exact": true
+            },
+            {
+              "label": "Confirm new password",
+              "exact": true
+            }
+          ],
+          "value": "{newpassword}",
+          "caption": "Enter it again",
+          "narration": "Enter it again, to confirm it."
+        },
+        {
+          "id": "submit-reset",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Reset the password of {name}",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Reset password",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Reset the password of {name}?",
+            "exact": true
+          },
+          "caption": "Select Reset password",
+          "narration": "Select Reset password."
+        },
+        {
+          "id": "confirm-reset",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Reset the password of {name}?",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Reset password",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "text": "Password reset. The account's sessions have ended."
+          },
+          "caption": "Select Reset password to confirm",
+          "narration": "Select Reset password again to confirm: the sessions of the user end at once."
+        }
+      ]
+    },
+    {
+      "title": "Unlock the account",
+      "steps": [
+        {
+          "id": "actions-unlock",
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Actions of {name}",
+            "exact": true
+          },
+          "waitFor": {
+            "role": "menu",
+            "name": "Actions of {name}",
+            "exact": true
+          },
+          "caption": "Select Actions",
+          "narration": "Select Actions."
+        },
+        {
+          "id": "unlock",
+          "action": "click",
+          "target": [
+            {
+              "role": "menu",
+              "name": "Actions of {name}",
+              "exact": true
+            },
+            {
+              "role": "menuitem",
+              "name": "Unlock…",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Unlock {name}?",
+            "exact": true
+          },
+          "caption": "Select Unlock…",
+          "narration": "Select Unlock."
+        },
+        {
+          "id": "unlock-question",
+          "action": "show",
+          "target": {
+            "role": "dialog",
+            "name": "Unlock {name}?",
+            "exact": true
+          },
+          "caption": "Sentinel doesn't say whether it's locked",
+          "narration": "Failed sign-ins lock an account. Sentinel doesn't say whether this one is locked: unlocking clears its failed sign-ins either way."
+        },
+        {
+          "id": "confirm-unlock",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Unlock {name}?",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Unlock",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "text": "Account unlocked."
+          },
+          "caption": "Select Unlock",
+          "narration": "Select Unlock: if failed sign-ins had locked the account, the user can sign in again at once."
+        }
+      ]
+    },
+    {
+      "title": "Deactivate and reactivate",
+      "steps": [
+        {
+          "id": "actions-deactivate",
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Actions of {name}",
+            "exact": true
+          },
+          "waitFor": {
+            "role": "menu",
+            "name": "Actions of {name}",
+            "exact": true
+          },
+          "caption": "Select Actions",
+          "narration": "Select Actions."
+        },
+        {
+          "id": "deactivate",
+          "action": "click",
+          "target": [
+            {
+              "role": "menu",
+              "name": "Actions of {name}",
+              "exact": true
+            },
+            {
+              "role": "menuitem",
+              "name": "Deactivate…",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Deactivate {name}?",
+            "exact": true,
+            "child": {
+              "role": "listitem"
+            }
+          },
+          "caption": "Select Deactivate…",
+          "narration": "Select Deactivate."
+        },
+        {
+          "id": "impact",
+          "action": "show",
+          "target": {
+            "role": "dialog",
+            "name": "Deactivate {name}?",
+            "exact": true
+          },
+          "caption": "Aura says what a deactivation ends",
+          "narration": "Before you deactivate a user, Aura says what Sentinel does at once, such as the Tickets that it unassigns."
+        },
+        {
+          "id": "confirm-deactivate",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Deactivate {name}?",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Deactivate",
+              "exact": true
+            }
+          ],
+          "waitFor": [
+            {
+              "role": "main"
+            },
+            {
+              "text": "Inactive",
+              "exact": true
+            }
+          ],
+          "caption": "Select Deactivate",
+          "narration": "Select Deactivate: the user can no longer sign in, and shows as Inactive."
+        },
+        {
+          "id": "actions-reactivate",
+          "action": "click",
+          "target": {
+            "role": "button",
+            "name": "Actions of {name}",
+            "exact": true
+          },
+          "waitFor": {
+            "role": "menu",
+            "name": "Actions of {name}",
+            "exact": true
+          },
+          "caption": "Select Actions",
+          "narration": "Select Actions."
+        },
+        {
+          "id": "reactivate",
+          "action": "click",
+          "target": [
+            {
+              "role": "menu",
+              "name": "Actions of {name}",
+              "exact": true
+            },
+            {
+              "role": "menuitem",
+              "name": "Reactivate",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "text": "Account reactivated."
+          },
+          "caption": "Select Reactivate",
+          "narration": "Select Reactivate when the user returns: their revoked API keys and unassigned Tickets stay as they are."
+        }
+      ]
+    }
+  ]
+}

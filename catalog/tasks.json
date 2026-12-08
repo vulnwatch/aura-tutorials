@@ -1,6 +1,6 @@
 {
   "description": "The tasks that the tutorials cover: the frequent tasks of each profile of Aura's docs/screen-map.md (Users and Frequent Tasks), and the basics that every task needs. A tutorial names the tasks that it shows in its covers; scripts/tutorials.sh coverage lists the tasks without one. The status of a task says how much of it the pinned Aura can show: available, partial (the notes say what is missing), or not-in-aura; scripts and the aura-bump skill update it with each version of Aura.",
-  "aura": "v0.14.0",
+  "aura": "v0.15.0",
   "profiles": [
     { "id": "every-user", "name": "Every user", "source": "aura/docs/screen-map.md#every-user", "user": "hgray" },
     { "id": "analysts", "name": "Vulnerability analysts", "source": "aura/docs/screen-map.md#vulnerability-analysts", "user": "asmith" },
@@ -34,18 +34,16 @@
     {
       "id": "own-account",
       "profile": "every-user",
-      "task": "See their own profile, manage their own API keys, and review the identity events of their own account",
-      "source": "aura/docs/screen-map.md#every-user",
-      "status": "not-in-aura",
-      "notes": "Account has no screen document yet."
+      "task": "See how others see them, review their own actions on Tickets, manage their own API keys, and review the identity events of their own account, on their own page",
+      "source": "aura/docs/screens/user.md#purpose",
+      "status": "available"
     },
     {
-      "id": "user-directory",
+      "id": "learn-about-a-user",
       "profile": "every-user",
-      "task": "Find the other users in the directory, with the Tickets assigned to them and those of their packages",
+      "task": "Learn who another user whom a screen shows is, such as the assignee of a Ticket or a maintainer of one of its packages, and which roles they hold",
       "source": "aura/docs/screen-map.md#every-user",
-      "status": "not-in-aura",
-      "notes": "Users has no screen document yet."
+      "status": "available"
     },
     {
       "id": "work-new-tickets",
@@ -161,17 +159,17 @@
       "id": "manage-users",
       "profile": "administrators",
       "task": "Manage users: create local users, assign roles, unlock accounts, reset passwords, and deactivate and reactivate users",
-      "source": "aura/docs/screen-map.md#administrators",
-      "status": "not-in-aura",
-      "notes": "Users has no screen document yet."
+      "source": "aura/docs/screens/user.md#actions",
+      "status": "partial",
+      "notes": "The page of each user offers Edit profile, Edit roles, Reset password, Unlock, Deactivate, and Reactivate in its Actions (aura/docs/screens/user.md, Actions); Users of Administration, which lists every user and creates local users, is not built yet, and its path shows Not found."
     },
     {
       "id": "review-api-keys-and-identity-log",
       "profile": "administrators",
       "task": "Review and revoke the API keys of every user, and review the identity audit log",
-      "source": "aura/docs/screen-map.md#administrators",
-      "status": "not-in-aura",
-      "notes": "Administration has no screen document yet."
+      "source": "aura/docs/screens/user.md#purpose",
+      "status": "partial",
+      "notes": "The page of each user lists and revokes their API keys and shows the identity events of their account (aura/docs/screens/user.md, API keys; Identity audit log); API keys and Identity audit log of Administration, which list those of every user, are not built yet."
     },
     {
       "id": "operate-fetchers",
@@ -194,8 +192,7 @@
       "profile": "restricted-analysts",
       "task": "Create and rotate the API keys of bot accounts",
       "source": "aura/docs/screen-map.md#restricted-analysts",
-      "status": "not-in-aura",
-      "notes": "Account has no screen document yet."
+      "status": "available"
     },
     {
       "id": "investigate-history",

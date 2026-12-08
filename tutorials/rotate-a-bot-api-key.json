@@ -1,0 +1,455 @@
+{
+  "title": "Rotate the API key of a bot account",
+  "subtitle": "Create its new key, then revoke the old one",
+  "outro": {
+    "title": "Rotate keys without a gap",
+    "subtitle": "The old key works until you revoke it, so the bot never stops."
+  },
+  "user": "security-scanner",
+  "covers": [
+    "bot-api-keys"
+  ],
+  "changesData": true,
+  "vars": {
+    "name": "Security Scanner",
+    "old": "scanner.v1",
+    "new": "scanner.v2"
+  },
+  "setup": [
+    {
+      "include": "sign-in"
+    },
+    {
+      "id": "setup-keys",
+      "action": "goto",
+      "path": "/users/me/api-keys",
+      "waitFor": {
+        "role": "tabpanel",
+        "name": "API keys",
+        "child": {
+          "text": "No API keys.",
+          "exact": true
+        }
+      }
+    },
+    {
+      "id": "setup-create",
+      "action": "click",
+      "target": [
+        {
+          "role": "tabpanel",
+          "name": "API keys"
+        },
+        {
+          "role": "button",
+          "name": "Create API key",
+          "exact": true,
+          "nth": 0
+        }
+      ],
+      "waitFor": {
+        "role": "dialog",
+        "name": "Create API key",
+        "exact": true,
+        "child": {
+          "role": "textbox",
+          "name": "Name"
+        }
+      }
+    },
+    {
+      "id": "setup-name",
+      "action": "fill",
+      "target": [
+        {
+          "role": "dialog",
+          "name": "Create API key",
+          "exact": true
+        },
+        {
+          "role": "textbox",
+          "name": "Name"
+        }
+      ],
+      "value": "{old}"
+    },
+    {
+      "id": "setup-submit",
+      "action": "click",
+      "target": [
+        {
+          "role": "dialog",
+          "name": "Create API key",
+          "exact": true
+        },
+        {
+          "role": "button",
+          "name": "Create API key",
+          "exact": true
+        }
+      ],
+      "waitFor": {
+        "role": "dialog",
+        "name": "API key created",
+        "exact": true
+      }
+    },
+    {
+      "id": "setup-close",
+      "action": "click",
+      "target": [
+        {
+          "role": "dialog",
+          "name": "API key created",
+          "exact": true
+        },
+        {
+          "role": "button",
+          "name": "Close",
+          "exact": true
+        }
+      ],
+      "waitFor": [
+        {
+          "role": "grid",
+          "name": "API keys"
+        },
+        {
+          "text": "{old}",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "id": "setup-landing",
+      "action": "goto",
+      "path": "/",
+      "waitForUrl": "^/tickets$",
+      "waitFor": [
+        {
+          "role": "heading",
+          "name": "Tickets",
+          "level": 1
+        },
+        {
+          "role": "tablist",
+          "name": "Views",
+          "child": {
+            "role": "tab"
+          },
+          "allHaveText": "\\s\\d[\\d,]*$"
+        },
+        {
+          "role": "list",
+          "name": "Needs attention",
+          "child": {
+            "role": "link"
+          },
+          "allHaveText": "^\\d[\\d,]*\\s"
+        },
+        {
+          "role": "list",
+          "name": "Needs attention",
+          "child": {
+            "role": "listitem"
+          },
+          "allHaveText": "^(\\d[\\d,]*\\s|– |Overdue)"
+        },
+        {
+          "role": "grid",
+          "name": "Tickets",
+          "child": {
+            "role": "rowheader"
+          }
+        }
+      ]
+    },
+    {
+      "id": "setup-menu",
+      "action": "click",
+      "target": [
+        {
+          "role": "navigation",
+          "name": "Main"
+        },
+        {
+          "role": "button",
+          "name": "{name}"
+        }
+      ],
+      "waitFor": {
+        "role": "menu",
+        "name": "{name}",
+        "child": {
+          "role": "menuitem",
+          "name": "API keys",
+          "exact": true
+        }
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "title": "Create the new key",
+      "steps": [
+        {
+          "id": "account",
+          "action": "show",
+          "target": {
+            "role": "menu",
+            "name": "{name}"
+          },
+          "zoom": 1,
+          "caption": "The bot's name opens its account menu",
+          "narration": "When you sign in as the bot account, its name, at the bottom of the sidebar, opens its account menu."
+        },
+        {
+          "id": "api-keys",
+          "action": "click",
+          "target": [
+            {
+              "role": "menu",
+              "name": "{name}"
+            },
+            {
+              "role": "menuitem",
+              "name": "API keys",
+              "exact": true
+            }
+          ],
+          "zoom": 1,
+          "waitForUrl": "^/users/{user}/api-keys$",
+          "waitFor": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "text": "{old}",
+              "exact": true
+            }
+          ],
+          "caption": "Select API keys",
+          "narration": "Select API keys to open the keys of the bot account."
+        },
+        {
+          "id": "old-key",
+          "action": "show",
+          "target": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "text": "{old}",
+              "exact": true
+            }
+          ],
+          "zoom": 1.6,
+          "caption": "The scanner holds this key",
+          "narration": "This is the key that the scanner holds. To replace it, create the new key first, so that the scanner never stops."
+        },
+        {
+          "id": "create",
+          "action": "click",
+          "target": [
+            {
+              "role": "tabpanel",
+              "name": "API keys"
+            },
+            {
+              "role": "button",
+              "name": "Create API key",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Create API key",
+            "exact": true,
+            "child": {
+              "role": "textbox",
+              "name": "Name"
+            }
+          },
+          "caption": "Select Create API key",
+          "narration": "Select Create API key."
+        },
+        {
+          "id": "name",
+          "action": "fill",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create API key",
+              "exact": true
+            },
+            {
+              "role": "textbox",
+              "name": "Name"
+            }
+          ],
+          "value": "{new}",
+          "caption": "Enter the name of the new key",
+          "narration": "Enter the name of the new key."
+        },
+        {
+          "id": "submit",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Create API key",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Create API key",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "API key created",
+            "exact": true
+          },
+          "caption": "Select Create API key in the dialog",
+          "narration": "Select Create API key to create it."
+        },
+        {
+          "id": "key",
+          "action": "show",
+          "target": {
+            "role": "dialog",
+            "name": "API key created",
+            "exact": true
+          },
+          "zoom": 1.2,
+          "caption": "Sentinel shows the key only once",
+          "narration": "Copy the new key into the settings of the scanner now: Sentinel shows it only this once."
+        },
+        {
+          "id": "close",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "API key created",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Close",
+              "exact": true
+            }
+          ],
+          "waitFor": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "text": "{new}",
+              "exact": true
+            }
+          ],
+          "caption": "Select Close",
+          "narration": "Select Close: both keys work until you revoke one."
+        }
+      ]
+    },
+    {
+      "title": "Revoke the old key",
+      "steps": [
+        {
+          "id": "revoke",
+          "action": "click",
+          "target": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "role": "button",
+              "name": "Revoke API key {old}",
+              "exact": true
+            }
+          ],
+          "waitFor": {
+            "role": "dialog",
+            "name": "Revoke API key {old}?",
+            "exact": true
+          },
+          "caption": "Select Revoke API key",
+          "narration": "Select Revoke API key, the circled cross on the row of the old key, once the scanner uses the new one."
+        },
+        {
+          "id": "warning",
+          "action": "show",
+          "target": {
+            "role": "dialog",
+            "name": "Revoke API key {old}?",
+            "exact": true
+          },
+          "caption": "Scripts that use it stop at once",
+          "narration": "Scripts that still use the old key stop working at once, and a revocation can't be undone."
+        },
+        {
+          "id": "confirm",
+          "action": "click",
+          "target": [
+            {
+              "role": "dialog",
+              "name": "Revoke API key {old}?",
+              "exact": true
+            },
+            {
+              "role": "button",
+              "name": "Revoke API key",
+              "exact": true
+            }
+          ],
+          "waitFor": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "role": "row",
+              "name": "{old}"
+            },
+            {
+              "role": "gridcell",
+              "name": "Revoked",
+              "exact": true
+            }
+          ],
+          "caption": "Select Revoke API key to confirm",
+          "narration": "Select Revoke API key to confirm."
+        },
+        {
+          "id": "revoked",
+          "action": "show",
+          "target": [
+            {
+              "role": "grid",
+              "name": "API keys"
+            },
+            {
+              "role": "row",
+              "name": "{old}"
+            },
+            {
+              "role": "gridcell",
+              "name": "Revoked",
+              "exact": true
+            }
+          ],
+          "zoom": 1.6,
+          "caption": "The old key shows as Revoked",
+          "narration": "The old key shows as Revoked, with when and by whom, and its name is free for a new key."
+        }
+      ]
+    }
+  ]
+}
