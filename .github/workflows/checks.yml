@@ -55,7 +55,9 @@ jobs:
   tutorials:
     name: Tutorials against Aura
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # A new version of Aura, of the generator, or of the tooling captures every
+    # tutorial and then renders every one: about four minutes each.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
