@@ -4,8 +4,9 @@
 // acts on, in CSS pixels of the window. It records no video. Each screenshot
 // also has a fingerprint: the hash of a screenshot whose dates, generated
 // avatars, and API keys are masked, which change with each load of the
-// example dataset or each run, and the page behind a modal dialog, so
-// that two captures of the same screens have the same fingerprints. Writes
+// example dataset or each run, and the page behind a modal dialog, with the
+// open popovers placed for the fixed widths of the dates, so that two captures
+// of the same screens have the same fingerprints. Writes
 // <out>/capture/*.png and <out>/capture/capture.json.
 //
 // Usage: node src/capture.mjs <id> <out>
@@ -216,14 +217,28 @@ async function inViewport(locator) {
 // The fingerprint of the window as it shows: the hash of a screenshot at one
 // pixel per CSS pixel with the dates, the API keys, and the avatars masked,
 // their texts transparent, so that no glyph, such as a descender, shows
-// beyond the box of its mask, and the overlay of a modal dialog opaque. The style comes from a stylesheet of the CSS
-// object model, which Aura's Content Security Policy allows, and goes before
-// the next action.
+// beyond the box of its mask, and the overlay of a modal dialog opaque. The
+// style comes from a stylesheet of the CSS object model, which Aura's Content
+// Security Policy allows, and goes before the next action.
+//
+// An open popover, menu, or tooltip took its place beside its trigger for the
+// real widths of the dates, and React Aria places it again when the window,
+// the popover, or its trigger is resized, but not when the fixed widths only
+// move the trigger, such as the priority of a row, which moves with the
+// columns of a table that holds a date. So the window tells the page of a
+// resize once the style comes, for every overlay to take its place for the
+// fixed widths, and again once it goes, for it to return where the UI puts
+// it, where the next step finds it. Aura's end-to-end tests open such an
+// overlay while the dates have their fixed widths instead (Aura
+// test/e2e/fixtures.ts, withFixedDates), which a capture cannot do, since its
+// screenshots show the real widths: a rule of this repository to keep when
+// syncing.
 async function fingerprint(page) {
   const sheet = await page.evaluateHandle((style) => {
     const added = new CSSStyleSheet();
     added.replaceSync(style);
     document.adoptedStyleSheets = [...document.adoptedStyleSheets, added];
+    window.dispatchEvent(new Event("resize"));
     return added;
   }, DATE_TIMES_STYLE);
   try {
@@ -238,6 +253,7 @@ async function fingerprint(page) {
   } finally {
     await sheet.evaluate((added) => {
       document.adoptedStyleSheets = document.adoptedStyleSheets.filter((adopted) => adopted !== added);
+      window.dispatchEvent(new Event("resize"));
     });
     await sheet.dispose();
   }
