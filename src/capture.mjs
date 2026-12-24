@@ -7,7 +7,8 @@
 // example dataset or each run, and the page behind a modal dialog, with the
 // open popovers placed for the fixed widths of the dates, so that two captures
 // of the same screens have the same fingerprints. Writes
-// <out>/capture/*.png and <out>/capture/capture.json.
+// <out>/capture/*.png, the image of the fingerprint of each under the same
+// name in <out>/capture/fingerprints/, and <out>/capture/capture.json.
 //
 // Usage: node src/capture.mjs <id> <out>
 //
@@ -68,6 +69,7 @@ if (!id || !outDir) {
 
 const tutorial = await loadTutorial(id);
 const captureDir = join(outDir, "capture");
+const fingerprintsDir = join(captureDir, "fingerprints");
 
 // Resolves a locator spec of the script, an object or a chain of objects,
 // each found inside the previous one: by role (name, level, exact), by label,
@@ -214,12 +216,18 @@ async function inViewport(locator) {
   return Boolean(box) && box.y >= 0 && box.y + box.height <= VIEWPORT.height;
 }
 
-// The fingerprint of the window as it shows: the hash of a screenshot at one
-// pixel per CSS pixel with the dates, the API keys, and the avatars masked,
-// their texts transparent, so that no glyph, such as a descender, shows
-// beyond the box of its mask, and the overlay of a modal dialog opaque. The
-// style comes from a stylesheet of the CSS object model, which Aura's Content
-// Security Policy allows, and goes before the next action.
+// The fingerprint of the window as it shows: the hash of a screenshot with the
+// dates, the API keys, and the avatars masked, their texts transparent, so
+// that no glyph, such as a descender, shows beyond the box of its mask, and
+// the overlay of a modal dialog opaque. Its image goes to `path`, to look at
+// when it differs. The style comes from a stylesheet of the CSS object model,
+// which Aura's Content Security Policy allows, and goes before the next
+// action.
+//
+// The screenshot has the pixels of the window, DEVICE_SCALE_FACTOR for each
+// CSS pixel. At one pixel per CSS pixel (`scale: "css"`), Chromium scales the
+// page down for the screenshot, and the edges of a small icon come out a level
+// apart from one screenshot of a still page to the next.
 //
 // An open popover, menu, or tooltip took its place beside its trigger for the
 // real widths of the dates, and React Aria places it again when the window,
@@ -233,7 +241,7 @@ async function inViewport(locator) {
 // test/e2e/fixtures.ts, withFixedDates), which a capture cannot do, since its
 // screenshots show the real widths: a rule of this repository to keep when
 // syncing.
-async function fingerprint(page) {
+async function fingerprint(page, path) {
   const sheet = await page.evaluateHandle((style) => {
     const added = new CSSStyleSheet();
     added.replaceSync(style);
@@ -243,7 +251,7 @@ async function fingerprint(page) {
   }, DATE_TIMES_STYLE);
   try {
     const image = await page.screenshot({
-      scale: "css",
+      path,
       caret: "hide",
       animations: "disabled",
       mask: [page.locator(AVATARS), page.locator(DATE_TIMES)],
@@ -269,7 +277,7 @@ async function shoot(page, step, kind, recording) {
   shots += 1;
   const file = `${String(shots).padStart(3, "0")}-${step.id}-${kind}.png`;
   await page.screenshot({ path: join(captureDir, file), caret: "hide", animations: "disabled" });
-  return { file, kind, path: new URL(page.url()).pathname, fingerprint: await fingerprint(page) };
+  return { file, kind, path: new URL(page.url()).pathname, fingerprint: await fingerprint(page, join(fingerprintsDir, file)) };
 }
 
 async function waitForStep(page, step, keepPointer = false) {
@@ -367,7 +375,7 @@ async function runStep(page, step, recording) {
 }
 
 await rm(captureDir, { recursive: true, force: true });
-await mkdir(captureDir, { recursive: true });
+await mkdir(fingerprintsDir, { recursive: true });
 
 const browser = await chromium.launch();
 const context = await browser.newContext({

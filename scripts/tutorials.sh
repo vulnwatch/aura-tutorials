@@ -55,8 +55,10 @@
 #                                              the unchanged videos as current
 #                                              for this version of Aura, and
 #                                              write out/report/check.md with
-#                                              the changed screens beside the
-#                                              earlier ones; fails when a video
+#                                              the changed screens, beside the
+#                                              earlier ones when there are, and
+#                                              the images of their
+#                                              fingerprints; fails when a video
 #                                              needs a render. --since captures
 #                                              only the tutorials that the
 #                                              changes since the Git ref <ref>
