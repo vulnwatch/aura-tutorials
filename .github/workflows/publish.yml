@@ -50,6 +50,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: scripts/release.sh publish
 
+      # What the captures show when they differ from the lock: the report, with
+      # the images of the changed screens alone, and the page where a capture
+      # stopped.
+      - name: Report the captures
+        if: failure()
+        run: |
+          if [[ -f out/report/check.md ]]; then
+            cat out/report/check.md >>"${GITHUB_STEP_SUMMARY}"
+          fi
+      - name: Keep the report of the captures
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report
+          path: |
+            out/report/
+            out/*/capture/failure.png
+          if-no-files-found: ignore
+          retention-days: 14
+          overwrite: true
+
       # The release that this job drafted, or the latest one, which it found
       # current, and the website that release.sh generated with its videos.
       - name: Report the release and the website

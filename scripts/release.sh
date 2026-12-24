@@ -7,8 +7,8 @@
 # with the entry of the lock
 # that each was made from; the latest one is at
 # releases/latest/download/<id>.mp4. A video whose entry of the lock equals the
-# one of the previous release is copied from it; the others are rendered, and
-# their capture must give the fingerprints of the lock. videos.json also
+# one of the previous release is copied from it; the others are captured, which
+# must give the fingerprints of the lock, and then rendered. videos.json also
 # records the hash of the website of the release and of what its image is
 # built from (site/), so that a change of either alone makes a release too.
 # A release is first a draft, and is published last, once its image and the
@@ -204,11 +204,16 @@ cmd_publish() {
         fi
     done < <(lock_ids "${LOCK_FILE}")
     if ((${#render[@]} > 0)); then
-        "${REPO_ROOT}/scripts/tutorials.sh" render "${render[@]}"
-        # The render records its capture in the lock: the same fingerprints,
-        # or the lock does not describe what CI captured.
+        # Every capture first, so that one that differs from the lock fails
+        # before the renders, which take most of the time, and out/report/
+        # shows every difference.
+        "${REPO_ROOT}/scripts/tutorials.sh" check --verify-only "${render[@]}" ||
+            die "the captures do not confirm tutorials.lock.json; see the output above, and out/report/ for the screens that differ"
+        "${REPO_ROOT}/scripts/tutorials.sh" render --reuse-capture "${render[@]}"
+        # The render records the video in the lock: the same entry, or the
+        # lock does not describe what CI rendered.
         git -C "${REPO_ROOT}" diff --exit-code -- tutorials.lock.json ||
-            die "the capture of CI differs from tutorials.lock.json; check the tutorials again and commit the lock"
+            die "the render of CI differs from tutorials.lock.json; render the tutorials again and commit the lock"
         for id in "${render[@]}"; do
             cp "${REPO_ROOT}/out/${id}/${id}.mp4" "${REPO_ROOT}/out/${id}/${id}.vtt" "${RELEASE_DIR}/"
         done

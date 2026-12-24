@@ -209,7 +209,7 @@ scope, and report what it finds.
   (`docs/authoring.md`, Review; Publication)? Does a file that a capture
   depends on select every tutorial (`scripts/tutorials.sh`, `SHARED_PATHS`)?
 - Does a release still come only after a merge to `main`, from a lock that
-  is current and whose renders give its fingerprints? Does a change create a
+  is current and whose captures give its fingerprints? Does a change create a
   path that publishes without those gates?
 - Does an update of the tooling still need no new video while the screens are
   unchanged, and still render every tutorial as an artifact
