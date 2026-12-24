@@ -32,7 +32,9 @@
 //   verify <id>          Record that the video is current for this version of
 //                        Aura, once compare found its screens unchanged
 //   lock <id>            Record the video just rendered from out/<id>/
-//   report <id>...       Write out/report/check.md from the comparisons
+//   report <id>...       Write out/report/check.md from the comparisons, and
+//                        the images of the changed screens into
+//                        out/report/<id>/
 //   findings <id>...     Print the findings of the checks of the composition
 //                        of each tutorial, from out/<id>/compose.json; fails
 //                        when there is one
@@ -45,7 +47,7 @@
 // AURA_VERSION names the version of Aura that the submodule holds.
 
 import { execFile } from "node:child_process";
-import { readdir, readFile, writeFile, mkdir, rm, stat } from "node:fs/promises";
+import { copyFile, readdir, readFile, writeFile, mkdir, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { loadClips, loadVoice, narrationHash } from "./lib/narration.mjs";
@@ -323,18 +325,29 @@ async function lockCommand([id]) {
   console.error(`lock: recorded the video of ${id}`);
 }
 
-// Writes the earlier and the current screenshot of a changed screen side by
-// side, at half their size.
-async function sideBySide(id, frame) {
-  const output = join("out", "report", id, `${String(frame.index).padStart(3, "0")}.png`);
-  await mkdir(join("out", "report", id), { recursive: true });
+// Writes the images of a changed screen into out/report/<id>/, which CI keeps:
+// its screenshot, beside the earlier one when there is one, both then at half
+// their size; and the image of its fingerprint, pixel for pixel, since a
+// difference may be too small to see. Returns their paths.
+async function reportImages(id, frame) {
+  const dir = join("out", "report", id);
+  const name = String(frame.index).padStart(3, "0");
+  const screen = join(dir, `${name}.png`);
+  const fingerprint = join(dir, `${name}-fingerprint.png`);
+  await mkdir(dir, { recursive: true });
+  await copyFile(join("out", id, "capture", "fingerprints", frame.after), fingerprint);
+  if (!frame.before) {
+    await copyFile(join("out", id, "capture", frame.after), screen);
+    return { screen, fingerprint };
+  }
   await execFileAsync("ffmpeg", [
     "-hide_banner", "-loglevel", "error", "-y",
     "-i", join("out", id, "capture.previous", frame.before),
     "-i", join("out", id, "capture", frame.after),
     "-filter_complex", "[0][1]hstack,scale=iw/2:-1",
-    output,
+    screen,
   ]);
+  return { screen, fingerprint };
 }
 
 async function report(ids) {
@@ -344,7 +357,7 @@ async function report(ids) {
     const result = await readJson(join("out", id, "compare.json"), { tutorial: id, status: "broken" });
     groups[result.status].push(result);
     for (const frame of result.changed ?? []) {
-      if (frame.before) await sideBySide(id, frame);
+      frame.images = await reportImages(id, frame);
     }
   }
   const describe = {
@@ -363,11 +376,8 @@ async function report(ids) {
           lines.push(`  - ${result.frames.captured} screenshots instead of ${result.frames.recorded}`);
         }
         for (const frame of result.changed) {
-          lines.push(
-            frame.before
-              ? `  - ${frame.step} (${frame.kind}): \`out/report/${result.tutorial}/${String(frame.index).padStart(3, "0")}.png\`, earlier on the left`
-              : `  - ${frame.step} (${frame.kind}): \`out/${result.tutorial}/capture/${frame.after}\`, no earlier capture to compare`,
-          );
+          const beside = frame.before ? "earlier on the left" : "no earlier capture to compare";
+          lines.push(`  - ${frame.step} (${frame.kind}): \`${frame.images.screen}\`, ${beside}; its fingerprint: \`${frame.images.fingerprint}\``);
         }
       }
       if (status === "broken") lines.push(`  - \`out/${result.tutorial}/capture/failure.png\` shows where it stopped`);

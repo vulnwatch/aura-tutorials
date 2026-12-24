@@ -379,8 +379,9 @@ The submodule pins a release of Aura, whose tag `.gitmodules` names as its
 3. `scripts/tutorials.sh check`: it captures every tutorial again on a fresh
    backend and compares its screens with the lock. Unchanged videos become
    current for the new version without a render; changed ones are listed in
-   `out/report/check.md`, beside their earlier screens; a failing capture
-   means that the script needs a change.
+   `out/report/check.md`, beside their earlier screens and with the images
+   of their fingerprints; a failing capture means that the script needs a
+   change.
 4. Decide, from the changes of Aura and the catalog: which tasks changed
    status, which need a new tutorial or an extended one, which scripts need a
    fix.
@@ -471,14 +472,16 @@ that the change can affect, so that its time does not grow with their number:
 
 The lock must be current for every tutorial, captured or not, as
 `scripts/tutorials.sh status` reports it, and the summary of the run lists
-the tutorials that it did not capture. A pull request compares with its base
+the tutorials that it did not capture. When a screen differs, the artifact of
+the run keeps its screenshot and the image of its fingerprint, in
+`out/report/`. A pull request compares with its base
 branch, a push with the commit that `main` held before it;
 `scripts/tutorials.sh affected` prints them for the committed and the tracked
 changes of a clone. The
 job always runs and narrows its scope inside, so that a required check of
 `main` never waits for it. A push to `main` is so checked for what it
 changes alone, not for what an earlier push left failing; a release still
-needs a current lock and renders that give its fingerprints. Every Monday on
+needs a current lock and captures that give its fingerprints. Every Monday on
 `main`, and when started by hand, the same workflow captures every tutorial,
 to catch what no diff shows, such as an image that a tag moved, or what a
 push left; a failure of it shows in the runs of the workflow.
@@ -489,7 +492,10 @@ the tooling or `src/tutorials.mjs`, which reports the checks and extracts the
 frames, as artifacts to review with their contact sheets; the checks of their
 composition fail it (Review). It renders each from the capture of the check,
 without capturing it again. After a
-merge, CI renders the stale videos, with the clips of `narration/` and
+merge, CI captures the videos that changed since the latest release, all
+before it renders any, and fails when a screen differs from the lock, with the
+same report as an artifact. It then renders them from these captures, with the
+clips of `narration/` and
 without a key of the speech service, and publishes a release of this
 repository with every video and its subtitles, `<id>.vtt`: the unchanged
 ones copied from the previous release, and `videos.json`, which lists them. The latest video of a tutorial

@@ -51,8 +51,9 @@ Between the two tags, from `aura/` only:
    version, captures every tutorial, records the unchanged videos as current,
    and writes `out/report/check.md`:
    - **unchanged**: nothing to do;
-   - **changed**: look at `out/report/<id>/*.png`, the earlier screen on the
-     left; say what changed and whether the script still tells the truth;
+   - **changed**: look at the images of `out/report/<id>/` that the report
+     names, the earlier screen on the left; say what changed and whether the
+     script still tells the truth;
    - **broken**: the capture failed (`out/<id>/capture/failure.png`); the
      script needs a fix, from the changed screen document and e2e tests.
 
