@@ -340,11 +340,31 @@ only versions at least seven days old, with `min-release-age=7` of `.npmrc`,
 in Renovate's runs, which write the lockfile with the npm line of the
 tooling image (`constraints.npm` of `renovate.json`, changed by hand with
 the image), and in `scripts/tooling.sh npm install` or `update`, while
-`npm ci` installs the lockfile as it is. A fix younger than the age comes
-from a branch, with `--min-release-age-exclude=<package>` on that command
-for that package alone. nginx has a pull request of its own, without the
-age (below). A new digest of an image is not held, since it is how a fix of
-the image's packages arrives.
+`npm ci` installs the lockfile as it is. nginx has a pull request of its
+own, without the age (below). A new digest of an image is not held, since it
+is how a fix of the image's packages arrives.
+
+The security update of a package of `package.json`, which Renovate raises
+from a Dependabot alert, waits for neither the age nor the schedule: it
+comes at once, in a pull request of its own, and Renovate exempts that
+package from npm's age (`toolSettings` of `renovate.json`). npm exempts a
+package by its name, not by its version; `package.json` pins exact versions,
+so only the version of the update enters. Any other fix younger than the age
+comes from a branch, with `--min-release-age-exclude=<package>` on the
+command of `scripts/tooling.sh` for each package that needs it:
+
+- that of an indirect dependency, for which Renovate raises no security
+  update: otherwise the maintenance of the lockfile brings it, once it is
+  seven days old;
+- one that needs a version of its own dependencies younger than the age,
+  which they keep: the pull request of Renovate then reports an artifact
+  error and lacks the lockfile. So does every young fix of Playwright, which
+  needs `playwright-core` of the same version: exclude both.
+
+A security update of Playwright, whatever its age, moves the package without
+the image, since it leaves the group that holds the two together: move the
+image of the `Containerfile` to the same version in its pull request.
+
 An update of the tooling needs no new video while the screens stay the same:
 its pull request passes once `check` finds every fingerprint unchanged, and
 CI renders every tutorial with the new tooling as an artifact, to see that
