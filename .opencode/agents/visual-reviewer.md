@@ -239,7 +239,7 @@ they leave in doubt.
 | Wording, the Style, users, Tickets, flows | `@consistency-reviewer` |
 | The measured geometry of each step and the length of its caption | The checks of the composition, unless a frame contradicts them |
 | The look that `src/compose.mjs` decides: colors, type, motion | Its owner, the user; no aesthetic advice |
-| Warnings of `hyperframes check` | The invoking agent, which runs it; mention one only where a frame shows its effect |
+| Errors and warnings of `hyperframes check` | `render --strict`, which fails on the errors, and the invoking agent, which reads the warnings in `out/report/hyperframes.md`; mention one only where a frame shows its effect |
 
 ## Output
 
