@@ -87,7 +87,7 @@ jobs:
             *) since="" ;;
           esac
           if [[ -n "${since}" ]] && git rev-parse --verify --quiet "${since}^{commit}" >/dev/null; then
-            scripts/tutorials.sh check --verify-only cve-status your-account # TEMPORARY (#41)
+            scripts/tutorials.sh check --verify-only --since "${since}"
           else
             scripts/tutorials.sh check --verify-only
           fi
@@ -122,7 +122,6 @@ jobs:
             mapfile -t changed < <(find tutorials -maxdepth 1 -name '*.json' -printf '%f\n' | sed 's/\.json$//' | sort)
             echo "The tooling or src/tutorials.mjs changes: every tutorial is rendered with it." >>"${GITHUB_STEP_SUMMARY}"
           fi
-          changed=(cve-status your-account) # TEMPORARY (#41)
           if ((${#changed[@]} > 0)); then
             status=0
             scripts/tutorials.sh render --strict --reuse-capture "${changed[@]}" || status=1
