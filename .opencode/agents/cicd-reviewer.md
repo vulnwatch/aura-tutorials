@@ -205,7 +205,8 @@ scope, and report what it finds.
 - Does every pull request still validate the scripts, check the lock against
   a capture of every tutorial that it can affect (`check --verify-only`) and
   offline for the others, and render the tutorials that it changes with
-  `render --strict`, so that the checks of the composition fail it
+  `render --strict`, so that the checks of the composition and the errors
+  of `hyperframes check`, or a report of it that is missing, fail it
   (`docs/authoring.md`, Review; Publication)? Does a file that a capture
   depends on select every tutorial (`scripts/tutorials.sh`, `SHARED_PATHS`)?
 - Does a release still come only after a merge to `main`, from a lock that

@@ -22,6 +22,7 @@ holds the rules for agents.
   - [Move to a New Version of Aura](#move-to-a-new-version-of-aura)
 - [Review](#review)
   - [Checks of the Composition](#checks-of-the-composition)
+  - [Check of HyperFrames](#check-of-hyperframes)
   - [Frames](#frames)
   - [Reviewers](#reviewers)
 - [Publication](#publication)
@@ -348,7 +349,11 @@ An update of the tooling needs no new video while the screens stay the same:
 its pull request passes once `check` finds every fingerprint unchanged, and
 CI renders every tutorial with the new tooling as an artifact, to see that
 it still renders them well; look at the contact sheets of each, which the
-artifact holds (Review, Frames), before the merge.
+artifact holds (Review, Frames), before the merge. A new version of
+HyperFrames may report an error that the earlier one did not, which fails
+that render (Review, Check of HyperFrames): fix `src/compose.mjs`, or, when
+the finding is wrong, put the earlier version back in that pull request, whose
+other updates then need not wait, until HyperFrames corrects it.
 The videos keep the tooling that rendered them until their script, the
 generator, or their screens change. When a new version of a tool changes the
 screens, such as the rendering of Chromium, `check` reports them changed:
@@ -392,8 +397,8 @@ The submodule pins a release of Aura, whose tag `.gitmodules` names as its
 ## Review
 
 Every video is reviewed twice before its script and its lock are committed:
-by checks that need no judgment, which the composition runs, and by
-reviewers, agents that look at what the checks cannot measure.
+by checks that need no judgment, which the composition and HyperFrames run,
+and by reviewers, agents that look at what the checks cannot measure.
 
 ### Checks of the Composition
 
@@ -423,6 +428,26 @@ ring, which is blue and which a screen keeps, such as on the Cancel of a
 confirmation. For a cell of a table, the capture takes the box of what the
 cell holds, its text and its images, since a cell is as wide as its column
 (`src/capture.mjs`).
+
+### Check of HyperFrames
+
+`hyperframes check` plays the composition in a browser and reports what is
+wrong with it as HyperFrames sees it: its lint, which the render runs too but
+goes on after, errors of the page, hidden or overlapping text, contrast, and
+audio. `scripts/tutorials.sh render --strict` runs it on each tutorial once
+the videos are rendered, writes its report into `out/<id>/hyperframes.json`,
+and fails on its errors, as CI does, and on a report that is missing or
+incomplete. Its warnings do not fail: `out/report/hyperframes.md`, which the
+summary of the run of CI shows, lists them by tutorial with the errors, so
+that a new one is noticed. The `tutorial-author` skill says which warnings
+are expected.
+
+No error is exempt: fix the composition, which `src/compose.mjs` generates,
+or the script. The check looks at the layout of about ten moments of the
+video, spread over its length, so an error may show in one tutorial alone
+while the others have the same defect: look for it in `src/compose.mjs`
+first. `scripts/tooling.sh hyperframes <id> check --at <s>,<s>` looks at the
+moments that it names.
 
 ### Frames
 
@@ -490,8 +515,8 @@ On a pull request, CI also renders
 the tutorials that the pull request changes, or all of them when it changes
 the tooling or `src/tutorials.mjs`, which reports the checks and extracts the
 frames, as artifacts to review with their contact sheets; the checks of their
-composition fail it (Review). It renders each from the capture of the check,
-without capturing it again. After a
+composition and the errors of HyperFrames fail it (Review). It renders each
+from the capture of the check, without capturing it again. After a
 merge, CI captures the videos that changed since the latest release, all
 before it renders any, and fails when a screen differs from the lock, with the
 same report as an artifact. It then renders them from these captures, with the

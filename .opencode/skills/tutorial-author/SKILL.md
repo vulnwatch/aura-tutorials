@@ -73,16 +73,22 @@ published link of its video, so never rename one without the user's consent.
    again. When the checks of the composition report a finding, fix the step
    that it names, with a `zoom`, another `target`, or a shorter
    caption (`docs/authoring.md`, Review), and render again: CI fails on them.
+   It also fails on an error of `hyperframes check`, which it runs last
+   (`docs/authoring.md`, Check of HyperFrames).
 3. Look at the screenshots of `out/<id>/capture/`: each shows its step's
    state, nothing still loading, no pointer hovering over the UI.
 4. `scripts/tutorials.sh frames <id>`, then look at the contact sheets of
    `out/<id>/frames/`, one per chapter, and at the frames that they leave in
    doubt: the camera frames the target, the ring surrounds it, nothing
    overlaps. `frames.md` lists them with the times of the steps.
-5. `scripts/tooling.sh hyperframes <id> check` must report no error. Its
-   warnings `timeline_track_too_dense` and `text_below_floor` are expected,
-   and `dead_stretch` on a step that shows a screen while the voice reads a
-   long sentence.
+5. Read the warnings of HyperFrames in `out/report/hyperframes.md`, which do
+   not fail the render; `out/<id>/hyperframes.json` holds each in full. These
+   are expected: `timeline_track_too_dense` and `text_below_floor`;
+   `dead_stretch` on a step that shows a screen while the voice reads a long
+   sentence; and `line_unread` on a subtitle of about twelve words or more of
+   the intro card or of the outro, which shows a little less than HyperFrames
+   asks for, and on a keycap, which shows for over a second. Look at any
+   other in the frames, and tell the user.
 6. Read the subtitles, `out/<id>/<id>.vtt`: each narration at the time of
    its step.
 

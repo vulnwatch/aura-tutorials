@@ -29,7 +29,9 @@ jobs:
     name: Draft the release
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # A change of the generator, or a new version of Aura, captures and renders
+    # every tutorial, about four and a half minutes each, as in checks.yml.
+    timeout-minutes: 120
     permissions:
       contents: write
     outputs:

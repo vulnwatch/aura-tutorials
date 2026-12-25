@@ -64,7 +64,8 @@ an agent, a skill, or the model selection.
   the catalog; `shellcheck -x scripts/*.sh scripts/lib/*.sh` after a change
   of a shell script.
 - Render what you change: `scripts/tutorials.sh render` reports the findings
-  of the checks of the composition, which CI fails on; resolve every one
+  of the checks of the composition, and with `--strict` the errors of
+  HyperFrames, which CI fails on; resolve every one
   (`docs/authoring.md`, Review).
 - Then look at the screenshots of `out/<id>/capture/` and at the frames of
   the video, which `scripts/tutorials.sh frames <id>` extracts, and run the

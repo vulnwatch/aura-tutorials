@@ -5,9 +5,9 @@
       "subtitle": "A Ticket for an embargoed CVE, and its title and description",
       "aura": "v0.15.0",
       "script": "sha256:759e9d4a2197545956d9ceb6e9c7a3a2a8109305bdc43e944f16c03e2f616c66",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:050f37b08efeb42c2422cd1542573441b9638d1b72bba533f043a63c625c47a8",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 166.588,
       "chapters": [
         {
@@ -328,9 +328,9 @@
       "subtitle": "Search for its Ticket, read its packages, and open a shared link",
       "aura": "v0.15.0",
       "script": "sha256:8955c5c10727f436ba927e29b1935d282426a59a869d78dc3f53e643062733d4",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:912fe04ace00bb6c3bf2b0c786d59c71dc231042c221d6e51b2d4d7315ae9f4d",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 71.148,
       "chapters": [
         {
@@ -459,9 +459,9 @@
       "subtitle": "The preview of a user, and the page of a user",
       "aura": "v0.15.0",
       "script": "sha256:da51692f3f7d70b503e49e202c7e6964fc74e5c42aa9864d13b379a2dc8088a3",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:73cbe066f8acb9df5dcf06aeae55619c6b0f13acd00e46faa2b135230f042b96",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 52.971,
       "chapters": [
         {
@@ -539,9 +539,9 @@
       "subtitle": "Roles, password, lockout, and deactivation",
       "aura": "v0.15.0",
       "script": "sha256:86940131320ebd7ba5bee44ea2990ed11b371a77ad1eb7ccc519add5d5321bd1",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:f7c514e280d26f738f766d6404755657daeab8c92699e2b400c0405e61da6ce2",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 163.723,
       "chapters": [
         {
@@ -851,9 +851,9 @@
       "subtitle": "Confidentiality, who sees a Ticket, access grants, and the Coordinated Release Date",
       "aura": "v0.15.0",
       "script": "sha256:7bed127244e4ec60fec5f66b60dfbb79ae604861de7a2d83685cb741d2c04d4d",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:298cde5887db37b2b736298bde57cb0e3d282dbe2a4d737794b9b95efb28e15c",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 222.255,
       "chapters": [
         {
@@ -1188,9 +1188,9 @@
       "subtitle": "Revoke a key, and read the events of the account",
       "aura": "v0.15.0",
       "script": "sha256:dd8e6b4b26aba29054406228e26b8e63c80b367a539958819110d170562f0ae7",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:32c81c6ea4198a96fb5a7322fe348e872471df7f12caf104e9328bb664c3ad29",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 81.159,
       "chapters": [
         {
@@ -1333,9 +1333,9 @@
       "subtitle": "Create its new key, then revoke the old one",
       "aura": "v0.15.0",
       "script": "sha256:577cd4979e8e373bb46d817843037e72cfd33d1e34548c05b9cc2b891c9ce704",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:ddfc5948b5f2bc8b49f8c0d4025700b8ceb46353f29a179d95276dd11327622b",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 81.013,
       "chapters": [
         {
@@ -1473,9 +1473,9 @@
       "subtitle": "A Ticket that an analyst shares, and your deliveries in progress",
       "aura": "v0.15.0",
       "script": "sha256:5109902faccd04ff3988f45968077d77e686719a4325d53d42d4e4b68973fd99",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:9a581745da993676f2679139f93e5b2ddde67453d30daccc0db01b60d499050a",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 59.448,
       "chapters": [
         {
@@ -1569,9 +1569,9 @@
       "subtitle": "Override a priority, edit the SUSE assessment, and set a severity",
       "aura": "v0.15.0",
       "script": "sha256:dec72a9c4c42837a37ccdfbb2e04000a2c298d0db263721b7aa33d3806e1542b",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:d5a3ae95b1678530fede64f3f5fcad155317ddbeda0f3b4950dd60873372108e",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 142.583,
       "chapters": [
         {
@@ -1821,9 +1821,9 @@
       "subtitle": "Search and filter its audit log",
       "aura": "v0.15.0",
       "script": "sha256:c70e2b31d840a565a2beefb4b511bd507d4e68abc2a6949b99f40458539544b1",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:6fe95c055ee55f7b3ee0447f7430142a6d52e89df8b41551159503096e2bf702",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 69.28,
       "chapters": [
         {
@@ -1954,9 +1954,9 @@
       "subtitle": "Views, search, sorting, filters, and the Tickets that need attention",
       "aura": "v0.15.0",
       "script": "sha256:3ba58f4a010a44f1cd929522b47511512479af56ca20476ebf4cd0f34c6ed9af",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:e091d851aaf4ec12460c44b34f06fd747495a9fe4431cb4faf9d91f206a56ee1",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 177.229,
       "chapters": [
         {
@@ -2224,9 +2224,9 @@
       "subtitle": "The queues, your Tickets, the embargoes, and the ignored Tickets",
       "aura": "v0.15.0",
       "script": "sha256:ed8a1421e050eb31b3256ff5b16a9cb34d285b4b05f6c15576b8eba8e739d75e",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:1aa79e9786326ac0bd5a5713d10aa4492dc8e41989adb9ab8e3de3ecc01c9ece",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 109.071,
       "chapters": [
         {
@@ -2382,9 +2382,9 @@
       "subtitle": "Tracks, Products, affectedness, exclusions, and Add package",
       "aura": "v0.15.0",
       "script": "sha256:0cc57401ac9fafb5758fbae05d8d5d1f3da94f77cc66ab2180b3602893f00061",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:879c09d983f6fa5bbb33075a6bea98f1b8a78f08dfe3d9588a06a63ee468c14c",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 107.158,
       "chapters": [
         {
@@ -2580,9 +2580,9 @@
       "subtitle": "Add, edit, and delete the pages that analysts read",
       "aura": "v0.15.0",
       "script": "sha256:ee326c90ebc5cb5459cad0540d2efb82968dafd1fa55dee12b1105d273bb6324",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:897a8061aa22489d752ef5946725e94928238976dce2b8163a7f67e3877e68d2",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 81.258,
       "chapters": [
         {
@@ -2849,9 +2849,9 @@
       "subtitle": "Take a Ticket, ignore one, or mark one as a duplicate",
       "aura": "v0.15.0",
       "script": "sha256:da1f0571685577eefd3ac867e7e4ad2ed08c3f3afacee9c40b159842f1f12637",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:0e11303f871497156aeb33fdd63f7815c75f39dfd0e84d2c02eb62fb805741bc",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 138.036,
       "chapters": [
         {
@@ -3097,9 +3097,9 @@
       "subtitle": "Your activity, your API keys, and the events of your account",
       "aura": "v0.15.0",
       "script": "sha256:db0564d381b44b8bda7ae601d8b96bf06abe2cb0a04d44b11a3ccc620613dc75",
-      "generator": "sha256:2bd0f3b2b1dfda50ff0d4800bee1bdea8ed93133d53a0ba6058937a943adf47e",
+      "generator": "sha256:e57faff7e3e8bb7a448e500125afd49db2212624e58392f11adde7debb7801bf",
       "narration": "sha256:cb8b447b30019e202dfa6073bb2fcf450895c4c7a0f111de4850993ad39688c6",
-      "tooling": "sha256:b71ef9a49970cb71ca5c4aaba1511ee35300da462bd4813095c499968503f465",
+      "tooling": "sha256:08e3e7ef7861b05b191de1b808ef5e96956a382803d5afbd5044a66b3d3cad58",
       "duration": 105.206,
       "chapters": [
         {

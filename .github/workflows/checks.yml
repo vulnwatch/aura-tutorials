@@ -11,10 +11,11 @@ name: Checks
 # scope inside, so that a required check never waits for a job that did not
 # run. On a pull request, the tutorials whose entry of the lock changed, or all
 # of them when the tooling or src/tutorials.mjs changes, are rendered too, with
-# the checks of their composition, which fail the job, and kept with their
-# subtitles and contact sheets as an artifact to review (docs/authoring.md, Review). The
-# website is generated too, and kept as an artifact, and its image is built,
-# tested, and inventoried, without publishing it (docs/deployment.md).
+# the checks of their composition and the errors of HyperFrames, which fail
+# the job, and kept with their subtitles and contact sheets as an artifact to
+# review (docs/authoring.md, Review). The website is generated too, and kept
+# as an artifact, and its image is built, tested, and inventoried, without
+# publishing it (docs/deployment.md).
 
 on:
   pull_request:
@@ -56,7 +57,8 @@ jobs:
     name: Tutorials against Aura
     runs-on: ubuntu-latest
     # A new version of Aura, of the generator, or of the tooling captures every
-    # tutorial and then renders every one: about four minutes each.
+    # tutorial and then renders and checks every one: about four and a half
+    # minutes each.
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -104,8 +106,10 @@ jobs:
       # them well (docs/authoring.md, Update the Tools), and when
       # src/tutorials.mjs changes, which reports the checks and extracts the
       # frames without making a video stale. The findings of the checks of
-      # their composition fail the step once the videos and their contact
-      # sheets are made, so that the artifact shows them. Each is rendered
+      # their composition, and the errors of HyperFrames, fail the step once
+      # the videos and their contact sheets are made, so that the artifact
+      # shows them; the summary lists the errors and the warnings of
+      # HyperFrames, which do not fail it. Each is rendered
       # from the capture of the check above, which captured it in this job,
       # since what selects a tutorial here selects it there too.
       - name: Render the tutorials that the pull request changes
@@ -127,6 +131,9 @@ jobs:
                 scripts/tutorials.sh frames "${id}" || status=1
               fi
             done
+            if [[ -f out/report/hyperframes.md ]]; then
+              cat out/report/hyperframes.md >>"${GITHUB_STEP_SUMMARY}"
+            fi
             echo "Rendered ${changed[*]}: see the artifact tutorials." >>"${GITHUB_STEP_SUMMARY}"
             exit "${status}"
           fi
@@ -173,6 +180,7 @@ jobs:
             out/*/frames/chapter-*.png
             out/*/frames/cards.png
             out/*/frames/frames.md
+            out/*/hyperframes.json
             out/report/
             out/*/capture/failure.png
           if-no-files-found: ignore

@@ -36,8 +36,12 @@
 //                        the images of the changed screens into
 //                        out/report/<id>/
 //   findings <id>...     Print the findings of the checks of the composition
-//                        of each tutorial, from out/<id>/compose.json; fails
-//                        when there is one
+//                        of each tutorial, from out/<id>/compose.json, and the
+//                        errors of hyperframes check, from
+//                        out/<id>/hyperframes.json; write these errors and the
+//                        warnings into out/report/hyperframes.md; fails when
+//                        there is a finding or an error, or when a report of
+//                        hyperframes check is missing or incomplete
 //   frames <id> [<s>...] Extract frames of the video out/<id>/<id>.mp4 into
 //                        out/<id>/frames/: each step at its focus and before
 //                        its end, a contact sheet of each chapter, one of the
@@ -406,8 +410,76 @@ async function composedOf(id) {
   return composed;
 }
 
+// The errors and the warnings of hyperframes check for a tutorial, from its
+// report, out/<id>/hyperframes.json, whatever the sections that hold them. A
+// report that does not tell whether the composition passed counts as an error,
+// so that a check that did not run never passes; so does the audio that
+// HyperFrames could not check, which it reports as information.
+async function hyperframesOf(id) {
+  const path = join("out", id, "hyperframes.json");
+  const unusable = (message) => ({ errors: [{ code: "no-report", message: `${path}: ${message}` }], warnings: [] });
+  let report;
+  try {
+    report = JSON.parse(await readFile(path, "utf8"));
+  } catch (error) {
+    return unusable(error.message);
+  }
+  const sections = Object.values(report ?? {}).filter((section) => Array.isArray(section?.findings));
+  const found = sections.flatMap((section) => section.findings);
+  const errors = found.filter((finding) => finding.severity === "error" || finding.code === "audio_check_unavailable");
+  if (sections.length === 0 || (errors.length === 0 && (report.ok !== true || report.browserSkipped))) {
+    return unusable(report?.error?.message ?? "hyperframes check did not complete");
+  }
+  return { errors, warnings: found.filter((finding) => finding.severity === "warning") };
+}
+
+// Where a finding of HyperFrames is: its times in the video, its file, and its
+// element, as far as it names them.
+function placeOf({ times, time, sourceFile, selector }) {
+  const at = times ?? (time === undefined ? [] : [time]);
+  return [at.length > 0 ? `at ${at.join(", ")} s` : "", sourceFile ? `in ${sourceFile}` : "", selector ? `(${selector})` : ""].filter(Boolean).join(" ");
+}
+
+// Each code of the findings with its count, such as "dead_stretch (4)".
+function codesOf(found) {
+  const counts = new Map();
+  for (const { code } of found) counts.set(code, (counts.get(code) ?? 0) + 1);
+  return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([code, count]) => `\`${code}\` (${count})`).join(", ") || "none";
+}
+
+// Reads the reports of hyperframes check of the tutorials, writes
+// out/report/hyperframes.md, prints the errors, and returns their count.
+async function hyperframesFindings(ids) {
+  const rows = [];
+  const details = [];
+  for (const id of ids) {
+    const { errors, warnings } = await hyperframesOf(id);
+    rows.push(`| \`${id}\` | ${codesOf(errors)} | ${codesOf(warnings)} |`);
+    for (const error of errors) {
+      const line = `${error.code} ${placeOf(error)}`.trim();
+      console.error(`${id}: hyperframes: ${line}: ${error.message}`);
+      details.push(`- \`${id}\`: \`${line}\`: ${error.message}`);
+    }
+  }
+  const lines = [
+    "# HyperFrames check of the compositions",
+    "",
+    "An error fails `render --strict`; a warning does not (docs/authoring.md, Review).",
+    "",
+    "| Tutorial | Errors | Warnings |",
+    "|---|---|---|",
+    ...rows,
+    "",
+  ];
+  if (details.length > 0) lines.push("## Errors", "", ...details, "");
+  await mkdir(join("out", "report"), { recursive: true });
+  await writeFile(join("out", "report", "hyperframes.md"), `${lines.join("\n")}\n`);
+  return details.length;
+}
+
 async function findings(ids) {
   if (ids.length === 0) throw new Error("findings: name the tutorials");
+  const errors = await hyperframesFindings(ids);
   let count = 0;
   for (const id of ids) {
     for (const finding of (await composedOf(id)).findings) {
@@ -415,11 +487,11 @@ async function findings(ids) {
       count += 1;
     }
   }
-  if (count > 0) {
-    console.error(`findings: ${count} finding(s) of the checks (docs/authoring.md, Review)`);
+  if (count + errors > 0) {
+    console.error(`findings: ${count} finding(s) of the checks, ${errors} error(s) of HyperFrames (docs/authoring.md, Review)`);
     process.exitCode = 1;
   } else {
-    console.error(`findings: the checks found nothing in ${ids.join(", ")}`);
+    console.error(`findings: the checks found nothing, and HyperFrames no error, in ${ids.join(", ")}`);
   }
 }
 

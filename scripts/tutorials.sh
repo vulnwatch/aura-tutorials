@@ -32,7 +32,13 @@
 #                                              composition reports the findings
 #                                              of its checks, and --strict
 #                                              fails on them once every video
-#                                              is rendered, as CI runs it.
+#                                              is rendered, as CI runs it, and
+#                                              on the errors of hyperframes
+#                                              check, which it runs then into
+#                                              out/<id>/hyperframes.json; it
+#                                              writes them, with the warnings,
+#                                              which do not fail, to
+#                                              out/report/hyperframes.md.
 #                                              --reuse-capture renders a
 #                                              tutorial from the capture that
 #                                              out/<id>/capture holds, when it
@@ -232,8 +238,14 @@ cmd_render() {
     done < <(capture_order "${ids[@]}")
     echo "tutorials.sh: rendered ${ids[*]} into out/<id>/<id>.mp4" >&2
     if [[ "${strict}" == true ]]; then
+        for id in "${ids[@]}"; do
+            echo "tutorials.sh: checking the composition of ${id} with HyperFrames" >&2
+            # It fails on an error, which findings reads from the report, as
+            # it does a report that is missing or incomplete.
+            "${TOOLING}" hyperframes "${id}" check --json >"${REPO_ROOT}/out/${id}/hyperframes.json" || true
+        done
         tutorials findings "${ids[@]}" ||
-            die "the checks of the composition found problems; see docs/authoring.md (Review)"
+            die "the checks of the composition or HyperFrames found problems; see docs/authoring.md (Review)"
     fi
 }
 

@@ -80,6 +80,7 @@ const ACCENT = "#F59E0B";
 const INTRO = 3.6;
 const OUTRO = 4.6;
 const CHAPTER_CARD = 2.6;
+const CHAPTER_CARD_EXIT = 0.45;
 const WINDOW_RISE = 0.9;
 const WINDOW_FALL = 0.7;
 const CAMERA_MOVE = 1.0;
@@ -829,7 +830,8 @@ function chapterScene(chapterIndex, steps, numbers, withCard) {
     : "";
   if (withCard) {
     tween("fromTo", `#${p}-card-inner`, { opacity: 0, y: 24 }, 0.1, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" });
-    tween("to", `#${p}-card-inner`, { opacity: 0, y: -24, duration: 0.45, ease: "power2.in" }, CHAPTER_CARD - 0.55);
+    // The title is gone as the window starts to rise, which would cover it.
+    tween("to", `#${p}-card-inner`, { opacity: 0, y: -24, duration: CHAPTER_CARD_EXIT, ease: "power2.in" }, start - 0.3 - CHAPTER_CARD_EXIT);
   }
   // The border of a ring lies outside its padding, the same on every side.
   const pad = RING.pad + RING.border;
