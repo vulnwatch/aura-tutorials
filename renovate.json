@@ -12,6 +12,9 @@
   "constraints": {
     "npm": "11.x"
   },
+  "toolSettings": {
+    "minimumReleaseAgeExcludeSecurityUpdates": true
+  },
   "packageRules": [
     {
       "description": "Sentinel Aura: the submodule follows the release tags of Aura, which .gitmodules names as its branch, one pull request for each release; the aura-bump skill completes it with the tutorials that the release changes (docs/authoring.md, Move to a New Version of Aura)",
@@ -22,13 +25,13 @@
       "addLabels": ["aura"]
     },
     {
-      "description": "A version of a package, an image, or an action is proposed once it is seven days old, as in Aura, so that a release that its registry withdraws or that turns out compromised in its first days never reaches the tooling; the submodule follows Aura's release tags at once, whose Git tags carry no release time. The lock file maintenance is not held here: npm applies the same age to every package that it resolves, with min-release-age=7 of .npmrc, as Aura does. Digest updates are not held, as in Aura: Docker Hub dates a digest by the last push of its tag, and the new digest of an image is how a fix of its packages arrives",
+      "description": "A version of a package, an image, or an action is proposed once it is seven days old, as in Aura, so that a release that its registry withdraws or that turns out compromised in its first days never reaches the tooling; the submodule follows Aura's release tags at once, whose Git tags carry no release time. The lock file maintenance is not held here: npm applies the same age to every package that it resolves, with min-release-age=7 of .npmrc, as Aura does. The security update of a package of package.json is not held either: Renovate raises it at once, and toolSettings above has npm resolve that package, by its name, whatever its age, while its dependencies keep the age (docs/authoring.md, Update the Tools). Digest updates are not held, as in Aura: Docker Hub dates a digest by the last push of its tag, and the new digest of an image is how a fix of its packages arrives",
       "matchDatasources": ["npm", "docker", "github-tags"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "minimumReleaseAge": "7 days"
     },
     {
-      "description": "Playwright: the npm package and the image of the Containerfile in one pull request, so that the browsers of the image are the ones that Playwright expects; Renovate raises the image at once (below) and adds the package once that version is seven days old, as Aura does, so the checks pass only once both have the same version",
+      "description": "Playwright: the npm package and the image of the Containerfile in one pull request, so that the browsers of the image are the ones that Playwright expects; Renovate raises the image at once (below) and adds the package once that version is seven days old, as Aura does, so the checks pass only once both have the same version; a security update of the package leaves this group, and its image moves by hand (docs/authoring.md, Update the Tools)",
       "matchPackageNames": ["playwright", "mcr.microsoft.com/playwright"],
       "groupName": "Playwright",
       "groupSingleUpdates": true

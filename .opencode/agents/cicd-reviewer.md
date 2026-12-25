@@ -252,10 +252,13 @@ scope, and report what it finds.
   request of its own; each other version once seven days old, but not a new
   digest; the indirect dependencies of the lock file maintenance seven days
   old too, through `min-release-age` of `.npmrc` and the npm line of
-  `constraints.npm`; Playwright's package and image together; the nginx
-  image of `site/Containerfile` weekly, in a pull request of its own,
-  without the minimum release age; the other tooling weekly, in one pull
-  request, and its major updates in one of their own?
+  `constraints.npm`; the security update of a package of `package.json` at
+  once, that package alone exempt from npm's age through `toolSettings`, and
+  its version pinned exactly, since npm exempts a name and not a version;
+  Playwright's package and image together, except in a security update, whose
+  image moves by hand; the nginx image of `site/Containerfile` weekly, in a
+  pull request of its own, without the minimum release age; the other tooling
+  weekly, in one pull request, and its major updates in one of their own?
 
 ## Output
 
