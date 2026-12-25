@@ -233,6 +233,8 @@ cmd_render() {
             capture "${id}"
         fi
         "${TOOLING}" compose "${id}"
+        # TEMPORARY, reverted before the merge: an error for HyperFrames (#41).
+        [[ "${id}" != cve-status ]] || sed -i 's/const tl = gsap/console.error("Temporary error for #41"); const tl = gsap/' "${REPO_ROOT}/out/${id}/composition/compositions/intro.html"
         "${TOOLING}" render "${id}"
         tutorials lock "${id}"
     done < <(capture_order "${ids[@]}")
