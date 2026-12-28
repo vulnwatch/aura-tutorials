@@ -376,9 +376,12 @@ the finding is wrong, put the earlier version back in that pull request, whose
 other updates then need not wait, until HyperFrames corrects it.
 The videos keep the tooling that rendered them until their script, the
 generator, or their screens change. When a new version of a tool changes the
-screens, such as the rendering of Chromium, `check` reports them changed:
-render them again (`scripts/tutorials.sh render --strict --stale` after
-`check`) and commit the lock in the pull request.
+screens, such as the rendering of Chromium, `check` reports them changed: run
+`scripts/tutorials.sh check` with the new version, then render the tutorials
+that it names from its captures
+(`scripts/tutorials.sh render --strict --reuse-capture <id>...`), since
+`--stale` does not select them, as the tooling makes no video stale; review
+them (Review), and commit the lock in the pull request.
 The base image of the image of the website (`site/Containerfile`), nginx,
 comes weekly in a pull request of its own, `nginx`, without the minimum
 release age, as in Aura: upstream rebuilds every current tag each week, and
