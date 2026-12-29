@@ -60,6 +60,9 @@
             {
               "role": "listitem",
               "nth": 0
+            },
+            {
+              "role": "paragraph"
             }
           ],
           "zoom": 1,

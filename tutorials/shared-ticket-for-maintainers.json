@@ -197,8 +197,8 @@
               "name": "Phases"
             },
             {
-              "role": "link",
-              "name": "SR 900001"
+              "role": "listitem",
+              "nth": 1
             }
           ],
           "zoom": 2,

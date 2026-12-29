@@ -521,16 +521,10 @@
         {
           "id": "key-events",
           "action": "show",
-          "target": [
-            {
-              "role": "tabpanel",
-              "name": "Identity audit log"
-            },
-            {
-              "role": "list",
-              "nth": 0
-            }
-          ],
+          "target": {
+            "role": "tabpanel",
+            "name": "Identity audit log"
+          },
           "zoom": 1.2,
           "caption": "The events show who created and revoked it",
           "narration": "The bot account created the key, and you revoked it."

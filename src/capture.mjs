@@ -192,16 +192,33 @@ async function contentBoxOf(locator) {
   }, CELLS);
 }
 
+// The box of a text with the mark before it, which the text alone leaves out,
+// so that the ring would cut the mark: from the start of its label for the
+// name of a checkbox or a radio button, whose control and icon stand before
+// it, or from the icon directly before it, such as that of a status. Nothing
+// for a target without one, or for a link, a button, or a text inside one.
+async function markedBoxOf(locator) {
+  return locator.evaluate((element) => {
+    const option = element.closest("label:has(input[type=checkbox], input[type=radio])");
+    const mark = option ?? element.previousElementSibling;
+    if (!mark || (!option && (!mark.matches("svg") || element.closest("a, button")))) return null;
+    const { left, width } = mark.getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    if (width === 0 || left >= box.left) return null;
+    return { x: left, y: box.top, width: box.right - left, height: box.height };
+  });
+}
+
 // The box of a target, scrolled into view first, so that the screenshot
-// shows it: its bounding box, or, for a cell of a table, the box of what it
-// holds.
+// shows it: its bounding box, with the mark before it when it has one, or, for
+// a cell of a table, the box of what it holds.
 async function boxOf(page, locator) {
   await locator.waitFor({ state: "visible", timeout: TIMEOUT });
   if (!(await locator.isVisible()) || !(await inViewport(locator))) {
     await locator.scrollIntoViewIfNeeded();
     await settle(page);
   }
-  const box = (await contentBoxOf(locator)) ?? (await locator.boundingBox());
+  const box = (await contentBoxOf(locator)) ?? (await markedBoxOf(locator)) ?? (await locator.boundingBox());
   if (!box) throw new Error("the target has no bounding box");
   return {
     x: Math.round(box.x * 100) / 100,

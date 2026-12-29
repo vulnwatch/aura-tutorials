@@ -12,7 +12,6 @@
   "changesData": true,
   "vars": {
     "name": "Bob Wilson",
-    "email": "bob.wilson@example.com",
     "term": "fictional-glibc",
     "event": "Added or completed the package fictional-glibc",
     "key": "triage-script"
@@ -90,15 +89,6 @@
         {
           "id": "heading",
           "action": "show",
-          "target": [
-            {
-              "role": "main"
-            },
-            {
-              "text": "{email}",
-              "exact": true
-            }
-          ],
           "caption": "Others see your name, email, and roles",
           "narration": "Your page shows your name, your username, your email, and your roles, as every user sees them."
         }
@@ -116,9 +106,11 @@
               "name": "Activity"
             },
             {
-              "role": "heading",
-              "level": 3,
+              "role": "listitem",
               "nth": 0
+            },
+            {
+              "role": "paragraph"
             }
           ],
           "zoom": 1.2,
@@ -364,6 +356,9 @@
             {
               "role": "listitem",
               "nth": 0
+            },
+            {
+              "role": "paragraph"
             }
           ],
           "zoom": 1,
