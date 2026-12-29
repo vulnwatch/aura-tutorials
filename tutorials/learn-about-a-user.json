@@ -15,8 +15,7 @@
     "package": "fictional-openssl",
     "maintainer": "Grace Hill",
     "maintainerlink": "Grace Hill @ghill",
-    "username": "ghill",
-    "email": "grace.hill@example.com"
+    "username": "ghill"
   },
   "setup": [
     {
@@ -152,15 +151,6 @@
         {
           "id": "heading",
           "action": "show",
-          "target": [
-            {
-              "role": "main"
-            },
-            {
-              "text": "{email}",
-              "exact": true
-            }
-          ],
           "caption": "The page shows who the user is",
           "narration": "The page shows the name, the username, the email, and the roles of the user, as every user sees them. Only Grace Hill and the administrators see more here."
         }

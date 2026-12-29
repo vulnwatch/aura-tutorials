@@ -219,7 +219,7 @@
             "role": "menu",
             "name": "Actions of {package}"
           },
-          "zoom": 1,
+          "zoom": 2.1,
           "caption": "Select the actions of the package",
           "narration": "Select the actions of the package, the three dots at the end of its band."
         },
@@ -558,17 +558,11 @@
         {
           "id": "deadlines",
           "action": "show",
-          "target": [
-            {
-              "role": "region",
-              "name": "Details",
-              "exact": true
-            },
-            {
-              "text": "Deadlines",
-              "exact": true
-            }
-          ],
+          "target": {
+            "role": "region",
+            "name": "Details",
+            "exact": true
+          },
           "zoom": 1.3,
           "caption": "The deadlines follow the new date",
           "narration": "The deadlines of the Ticket follow the new date, which they lead up to."

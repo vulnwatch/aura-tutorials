@@ -387,8 +387,8 @@
               "exact": true
             },
             {
-              "text": "Ignore reason",
-              "exact": true
+              "role": "definition",
+              "nth": 1
             }
           ],
           "zoom": 1.8,

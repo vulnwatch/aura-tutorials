@@ -241,8 +241,8 @@
               "name": "API keys"
             },
             {
-              "text": "{old}",
-              "exact": true
+              "role": "rowheader",
+              "name": "{old}"
             }
           ],
           "zoom": 1.6,
