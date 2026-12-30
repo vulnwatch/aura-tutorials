@@ -20,7 +20,7 @@ permissions:
   contents: read
 
 env:
-  RENOVATE_IMAGE: renovate/renovate:45.41.4@sha256:c1d81eec161a2628f7f8cec16a437cd694e34b7948b21f882761ede8ddfe3abe
+  RENOVATE_IMAGE: renovate/renovate:45.49.6@sha256:912af70bc66d1204339576df0100dede11b13dad290f748544c4f2afd23697b6
 
 jobs:
   validate:
